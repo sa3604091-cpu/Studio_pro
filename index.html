@@ -3,442 +3,632 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Toto English Adventure</title>
+
 <style>
-:root{--ink:#192647;--muted:#71809b;--blue:#4969e8;--purple:#895cda;--mint:#dff8ef;--pink:#fff0f5}
+:root{
+--ink:#202c50;--muted:#75809c;--blue:#5275ed;
+--purple:#9567dc;--pink:#ff91b2;--mint:#8edfc5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7ff;color:var(--ink);font-family:Arial,Tahoma,sans-serif}
-header{background:linear-gradient(120deg,#4569e9,#9160df);color:white;text-align:center;padding:25px 12px}
-header h1{margin:0 0 8px;font-size:29px}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:13px;background:white;position:sticky;top:0;z-index:10;box-shadow:0 5px 18px #25365b15}
+body{
+margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#edf3ff,#fff1f6,#effff8)
+}
 button,select{font-family:inherit}
-nav button,.btn{border:0;border-radius:14px;padding:12px 17px;background:#edf0ff;color:#34477c;font-weight:bold;cursor:pointer;font-size:15px}
-nav button.active,.btn.primary{background:var(--blue);color:white}
-main{max-width:1100px;margin:auto;padding:17px}
-.page{display:none}.page.active{display:block}
-.panel{background:white;border-radius:22px;padding:20px;box-shadow:0 8px 25px #25365b15;margin-bottom:18px}
-h2{text-align:center;margin:5px 0 15px}
-.muted{color:var(--muted);text-align:center}
-.letters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:10px;margin-top:17px}
-.letter-card{background:#f2f5ff;border:2px solid transparent;border-radius:17px;padding:12px 5px;text-align:center;cursor:pointer;transition:.2s}
-.letter-card:hover,.letter-card.selected{border-color:var(--blue);background:#e8edff;transform:translateY(-2px)}
-.letter-card strong{display:block;font-size:26px}.letter-card small{color:var(--muted)}
-.lesson{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
-.big-letter{background:linear-gradient(140deg,#edf1ff,#f8edff);border-radius:22px;padding:20px;text-align:center}
-.character{font-size:90px;font-weight:bold;color:#536de2}
-.emoji{font-size:70px;cursor:pointer;display:block}
-.word-area{text-align:center}
-.word-area h2{font-size:30px;color:#526de3}
-.sound-buttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0}
-.sound-buttons button{border:0;border-radius:14px;padding:12px 15px;background:#edf0ff;color:#334b9b;font-weight:bold;cursor:pointer}
-.sound-buttons button:hover{background:#dce4ff}
-.progress{height:12px;background:#e9edf8;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:#48c99c;width:0;transition:.3s}
-.game-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.game-options button{border:2px solid #e7eaff;background:#f6f7ff;padding:17px;border-radius:15px;font-size:23px;cursor:pointer}
-#gameFeedback{text-align:center;font-weight:bold;min-height:28px}
-.paint-tools{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
-.paint-tools button,.paint-tools select{padding:10px;border-radius:12px;border:1px solid #dce2f3;background:white;cursor:pointer}
-#paintCanvas{display:block;width:100%;max-width:760px;margin:15px auto;background:white;border:3px solid #e4e9ff;border-radius:18px;touch-action:none}
-.palette{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px}
-.color-dot{width:35px;height:35px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ccd3e6;cursor:pointer}
-.piano-card{background:linear-gradient(140deg,#edf1ff,#f5edff);border-radius:24px;padding:20px;text-align:center}
-.piano-letter{font-size:90px;color:#526de3;font-weight:bold}
-.piano-keys{display:flex;justify-content:center;overflow-x:auto;direction:ltr;padding:15px 3px 20px;gap:3px}
-.piano-key{min-width:45px;height:145px;background:white;border:1px solid #b9c1d8;border-radius:0 0 9px 9px;box-shadow:0 5px 0 #c8cede;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-weight:bold;color:#536080}
-.piano-key:active{background:#dfe7ff;transform:translateY(3px);box-shadow:none}
-footer{text-align:center;color:#8994aa;padding:25px}
-@media(max-width:650px){.lesson{grid-template-columns:1fr}.game-options{grid-template-columns:1fr}header h1{font-size:24px}main{padding:10px}}
+button{
+border:0;border-radius:14px;padding:11px 15px;
+background:#f0f2ff;color:var(--ink);
+font-weight:bold;cursor:pointer;transition:.2s
+}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.primary{background:var(--blue);color:white}
+header{
+text-align:center;padding:27px 15px;color:white;
+background:linear-gradient(120deg,#4f70e6,#9567dc);
+border-radius:0 0 30px 30px;
+box-shadow:0 8px 25px #435fbd35
+}
+header h1{margin:0 0 8px;font-size:clamp(25px,5vw,39px)}
+header p{margin:0;font-size:14px}
+.container{max-width:1150px;margin:auto;padding:18px 13px 50px}
+.nav{
+display:flex;justify-content:center;gap:9px;
+flex-wrap:wrap;margin:8px 0 22px
+}
+.nav button{padding:13px 17px;background:white}
+.nav button.active{background:#745bd5;color:white}
+.page{display:none}
+.page.active{display:block}
+.topline{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px
+}
+.progress{
+background:white;padding:11px 16px;border-radius:15px;
+font-weight:bold;box-shadow:0 4px 14px #25365b10
+}
+.progress span{color:#7658d5}
+.section-title{font-size:21px;margin:24px 2px 14px}
+.alphabet{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+gap:12px
+}
+.card{
+background:white;border:2px solid transparent;
+border-radius:20px;padding:12px;text-align:center;
+box-shadow:0 5px 18px #29385b0b;transition:.2s
+}
+.card.active{border-color:#927be9;transform:translateY(-3px)}
+.card-letter{
+direction:ltr;font-size:38px;font-weight:900;color:#5b70df
+}
+.card-picture{
+font-size:58px;display:block;cursor:pointer;
+transform-origin:center
+}
+.card-picture.animate{animation:movePic .8s ease-in-out 2}
+@keyframes movePic{
+0%,100%{transform:translateX(0) rotate(0) scale(1)}
+25%{transform:translateX(-16px) rotate(-12deg) scale(1.12)}
+50%{transform:translateX(14px) rotate(12deg) scale(1.15)}
+75%{transform:translateX(-8px) rotate(-6deg)}
+}
+.card-word{font-weight:bold;font-size:17px;margin:5px}
+.card-meaning{font-size:13px;color:var(--muted)}
+.card-buttons{
+display:flex;gap:5px;justify-content:center;
+flex-wrap:wrap;margin-top:10px
+}
+.card-buttons button{font-size:11px;padding:8px 9px}
+.lesson{
+display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px
+}
+.panel{
+background:white;border-radius:22px;padding:18px;
+box-shadow:0 5px 18px #29385b0c
+}
+.big-letter{
+direction:ltr;text-align:center;font-size:75px;
+font-weight:900;color:#5b70df
+}
+.info-row{
+display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
+margin:12px 0
+}
+.info-row b{background:#f0f2ff;padding:9px 12px;border-radius:12px}
+.lesson-word{text-align:center;font-size:22px;font-weight:bold}
+.lesson-meaning{text-align:center;color:var(--muted);margin-top:5px}
+.sound-buttons{
+display:flex;justify-content:center;gap:8px;
+flex-wrap:wrap;margin-top:15px
+}
+.sound-buttons button{font-size:13px}
+.hero-picture{
+font-size:105px;text-align:center;min-height:135px;
+display:grid;place-items:center;cursor:pointer
+}
+.hero-picture.animate{animation:runPic 1s ease-in-out}
+@keyframes runPic{
+0%{transform:translateX(0) scale(1)}
+30%{transform:translateX(-55px) scale(1.2) rotate(-12deg)}
+65%{transform:translateX(55px) scale(1.2) rotate(12deg)}
+100%{transform:translateX(0) scale(1)}
+}
+.hint{text-align:center;color:var(--muted);font-size:13px}
+.progress-line{height:8px;background:#e9edff;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-line span{display:block;height:100%;width:0;background:var(--mint);transition:.3s}
+.game{
+margin-top:28px;background:white;border:2px solid #e5e1ff;
+border-radius:23px;padding:20px
+}
+.game h2{text-align:center;margin-top:0}
+.game-question{text-align:center;font-size:21px;font-weight:bold;margin:20px 0}
+.game-choices{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.game-choices button{font-size:27px;min-width:80px;background:#f5f4ff}
+.feedback{text-align:center;font-weight:bold;min-height:30px;margin-top:15px}
+.stars{text-align:center;font-size:22px;color:#e5a900}
+
+/* عالم التلوين */
+.paint-intro{
+background:white;border-radius:20px;padding:17px;
+text-align:center;margin-bottom:15px
+}
+.paint-panel{
+background:white;border-radius:23px;padding:15px;
+box-shadow:0 5px 18px #29385b0c
+}
+.paint-toolbar{
+display:flex;justify-content:center;align-items:center;
+gap:9px;flex-wrap:wrap;margin:10px 0 15px
+}
+.paint-toolbar select{
+border:2px solid #e2e5f7;border-radius:12px;
+padding:10px;background:white;font-size:16px;max-width:100%
+}
+.object-name{text-align:center;font-size:24px;font-weight:bold;color:#7658d5}
+.object-meaning{text-align:center;color:var(--muted);margin:5px 0 12px}
+.canvas-frame{
+border:2px dashed #dce2f6;border-radius:18px;
+overflow:hidden;background:white;touch-action:none
+}
+#paintCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.palette{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin:18px 0}
+.color{
+width:39px;height:39px;border-radius:50%;padding:0;
+border:3px solid white;box-shadow:0 0 0 1px #bbb
+}
+.color.selected{outline:3px solid #536fe8;outline-offset:3px}
+.paint-tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.paint-tools button{background:#f0f2ff}
+.paint-sounds{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:9px;margin-top:17px
+}
+.paint-sounds button{min-height:58px;font-size:14px}
+.paint-result{
+min-height:32px;text-align:center;font-size:19px;
+font-weight:bold;color:#15966f;margin-top:14px
+}
+
+/* عالم البيانو */
+.piano-header{
+text-align:center;padding:18px;border-radius:20px;
+background:linear-gradient(135deg,#6559df,#a66be8);color:white
+}
+.piano-current{
+background:linear-gradient(135deg,#6559df,#a66be8);
+color:white;border-radius:22px;padding:18px
+}
+.piano-big{font-size:85px;font-weight:bold;margin:5px;direction:ltr}
+.piano-emoji{font-size:65px;margin:8px}
+.piano-word{font-size:28px;font-weight:bold}
+.piano-actions{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:10px;margin-top:15px
+}
+.piano-action{
+border:0;border-radius:15px;padding:14px 5px;
+font-size:15px;font-weight:bold;cursor:pointer;
+color:white;min-height:75px;transition:.2s
+}
+.piano-action small{display:block;margin-top:7px;font-weight:normal}
+.piano-name{background:#4976e8}
+.piano-sound{background:#8c59d8}
+.piano-example{background:#19aa89}
+.piano-keyboard{
+display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0
+}
+.piano-letter-key{
+width:62px;height:105px;background:white;border:1px solid #d9deeb;
+border-radius:0 0 12px 12px;box-shadow:0 5px 0 #c7cde0;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+cursor:pointer;transition:.15s
+}
+.piano-letter-key strong{font-size:26px;color:#34436b}
+.piano-letter-key span{font-size:10px;color:#8992aa;margin-top:5px}
+.piano-letter-key.active{background:#dcd7ff;transform:translateY(4px);box-shadow:0 1px 0 #aaa3d5}
+.piano-board{
+background:#25283d;padding:17px 10px 20px;border-radius:18px;margin-top:18px
+}
+.piano-board h3{color:white;margin:5px 0 15px}
+.music-keys{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.music-key{
+height:105px;background:white;border-radius:0 0 7px 7px;
+display:flex;align-items:end;justify-content:center;
+padding-bottom:9px;cursor:pointer;font-size:12px;
+font-weight:bold;color:#45516b;box-shadow:0 4px 0 #bbb
+}
+.music-key:active,.music-key.active{
+background:#b8b0ff;transform:translateY(3px);box-shadow:0 1px 0 #888
+}
+.piano-footer{text-align:center;color:#777f9b;padding:15px}
+.piano-nav{
+display:flex;justify-content:center;gap:12px;margin:15px 0
+}
+.piano-nav button{background:#514dc8;color:white}
+.piano-nav button:disabled{opacity:.4}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+
+@media(max-width:650px){
+.lesson{grid-template-columns:1fr}
+.alphabet{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:9px}
+.card-letter{font-size:34px}
+.card-picture{font-size:48px}
+.card-buttons button{font-size:10px;padding:7px}
+.paint-sounds{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+.piano-letter-key{width:48px;height:83px}
+.music-key{height:80px;font-size:10px}
+.piano-big{font-size:70px}
+.piano-action{font-size:13px}
+.piano-actions{gap:5px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h1>🌈 Toto English Adventure</h1>
-<p>رحلة ممتعة لتعلم اللغة الإنجليزية</p>
+<p>رحلة ممتعة لتعلّم الحروف الإنجليزية وأصواتها والموسيقى والتلوين</p>
 </header>
 
-<nav>
-<button id="navLetters" class="active" onclick="showPage('letters')">🔤 عالم الحروف</button>
-<button id="navPaint" onclick="showPage('paint')">🎨 عالم التلوين</button>
-<button id="navPiano" onclick="showPage('piano')">🎹 عالم البيانو والفونكس</button>
+<main class="container">
+<nav class="nav">
+<button id="navLetters" class="active">📚 عالم الحروف</button>
+<button id="navPaint">🎨 عالم التلوين</button>
+<button id="navPiano">🎹 عالم البيانو والفونكس</button>
 </nav>
 
-<main>
-
-<!-- عالم الحروف -->
+<!-- الصفحة الأولى: عالم الحروف -->
 <section id="lettersPage" class="page active">
-<div class="panel">
-<h2>🌈 عالم الحروف الإنجليزية</h2>
-<p class="muted">اختاري حرفًا لتتعلمي اسمه وصوته والكلمة التي تبدأ به.</p>
-<div class="letters-grid" id="lettersGrid"></div>
+<div class="topline">
+<div class="progress">الحروف التي تعلمتها: <span id="learned">0</span> / 26 ⭐</div>
+<div>
+<button class="primary" id="listenLesson">🔊 اسمعي الدرس</button>
+<button id="stopVoice">⏹ إيقاف</button>
+</div>
 </div>
 
-<div class="panel lesson">
-<div class="big-letter">
-<div class="character" id="bigLetter">A a</div>
-<div class="emoji" id="letterEmoji" onclick="speakWord()">🍎</div>
-<h3 id="letterWord">Apple</h3>
-<p id="letterMeaning">تفاحة</p>
+<h2 class="section-title">🌟 اختاري حرفًا من الحروف</h2>
+<div class="alphabet" id="alphabet"></div>
+
+<section class="lesson">
+<div class="panel">
+<div class="big-letter" id="bigLetter">A a</div>
+<div class="info-row">
+<b id="letterName">اسم الحرف: إيه</b>
+<b id="letterSound">صوت الحرف: أَ</b>
 </div>
-<div class="word-area">
-<h2 id="letterTitle">حرف A</h2>
-<p id="letterNameArabic">اسم الحرف: إيه</p>
-<p id="letterSoundArabic">صوت الحرف: أَ قصيرة</p>
+<div class="lesson-word" id="lessonWord">Apple</div>
+<div class="lesson-meaning" id="lessonMeaning">تفاحة</div>
 <div class="sound-buttons">
-<button onclick="speakLetterName()">🔊 اسم الحرف</button>
-<button onclick="speakLetterSound()">🎵 صوت الحرف</button>
-<button onclick="speakWord()">🗣️ نطق الكلمة</button>
-</div>
-<button class="btn primary" onclick="speakLesson()">▶️ اسمعي الدرس كاملًا</button>
-<button class="btn" onclick="stopSpeech()">⏹ إيقاف النطق</button>
+<button id="lessonNameSound">🔊 اسم الحرف</button>
+<button id="lessonPhonicsSound">🎵 صوت الحرف</button>
+<button id="lessonWordSound">🗣️ اسم الكلمة</button>
 </div>
 </div>
-
 <div class="panel">
-<h3>⭐ الحروف التي تعلمتها</h3>
-<div class="progress"><div id="progressBar"></div></div>
-<p id="progressText" class="muted">تعلمتِ 0 من 26 حرفًا</p>
-</div>
-
-<div class="panel">
-<h2>🎯 لعبة صائدة الحروف</h2>
-<p id="gameQuestion" style="text-align:center;font-size:20px">اختاري الحرف الصحيح</p>
-<div class="game-options" id="gameOptions"></div>
-<p id="gameFeedback"></p>
-<p id="gameScore" style="text-align:center">⭐ النقاط: 0</p>
-<div class="sound-buttons">
-<button class="btn primary" onclick="newQuestion()">سؤال جديد</button>
-<button class="btn" onclick="speakGameWord()">🔊 اسمعي الكلمة</button>
-</div>
+<div class="hero-picture" id="heroPicture">🍎</div>
+<div class="hint">اضغطي على الصورة لتتحرك وتسمعي اسمها!</div>
+<div class="progress-line"><span id="runBar"></span></div>
 </div>
 </section>
 
-<!-- عالم التلوين -->
+<section class="game">
+<h2>🎮 لعبة صائدة الحروف</h2>
+<p class="hint">استمعي إلى الكلمة واختاري الحرف الصحيح.</p>
+<div class="game-question" id="gameQuestion"></div>
+<div class="game-choices" id="gameChoices"></div>
+<div class="feedback" id="feedback"></div>
+<div class="stars" id="stars">⭐ 0</div>
+<div class="sound-buttons">
+<button class="primary" id="newQuestion">سؤال جديد ↻</button>
+<button id="hearQuestion">🔊 اسمعي الكلمة</button>
+</div>
+</section>
+</section>
+
+<!-- الصفحة الثانية: عالم التلوين -->
 <section id="paintPage" class="page">
-<div class="panel">
-<h2>🎨 عالم التلوين</h2>
-<p class="muted">اختاري الحرف ولوّني الصورة بإصبعك أو بالماوس.</p>
-<div class="paint-tools">
-<button onclick="changePaint(-1)">السابق</button>
-<select id="paintSelect" onchange="setPaintLetter(+this.value)"></select>
-<button onclick="changePaint(1)">التالي</button>
+<div class="paint-intro">
+<h2>🎨 عالم التلوين الممتع</h2>
+<p>اختاري حرفًا، ثم لوّني الصورة بإصبعك.</p>
+<p>عندما تبدئين التلوين ستسمعين: <b>Excellent!</b> 🌟</p>
+<p>وعندما تنتهين سيُنطق اسم الشيء الذي لوّنتِه.</p>
 </div>
-<h2 id="paintTitle">Apple 🍎</h2>
-<div class="sound-buttons">
-<button onclick="paintSpeakName()">🔊 اسم الحرف</button>
-<button onclick="paintSpeakSound()">🎵 صوت الحرف</button>
-<button onclick="paintSpeakWord()">🗣️ اسم الصورة</button>
+
+<div class="paint-panel">
+<div class="paint-toolbar">
+<b>اختاري الحرف:</b>
+<select id="paintSelect"></select>
+<button id="paintPrevious">⬅ السابق</button>
+<button id="paintNext">التالي ➡</button>
 </div>
+
+<div class="object-name" id="objectName">Apple</div>
+<div class="object-meaning" id="objectMeaning">تفاحة</div>
+
+<div class="canvas-frame">
 <canvas id="paintCanvas" width="900" height="680"></canvas>
-<div class="palette" id="palette"></div>
-<div class="paint-tools">
-<button onclick="setEraser(false)">🖌️ فرشاة</button>
-<button onclick="setEraser(true)">🧽 ممحاة</button>
-<button onclick="undoPaint()">↩️ تراجع</button>
-<button onclick="clearPaint()">مسح الألوان</button>
-<button class="btn primary" onclick="finishPaint()">🌟 انتهيت!</button>
 </div>
-<p id="paintMessage" style="text-align:center;font-weight:bold"></p>
+
+<div class="palette">
+<button class="color selected" style="background:#e53935" data-color="#e53935" aria-label="أحمر"></button>
+<button class="color" style="background:#ff9800" data-color="#ff9800" aria-label="برتقالي"></button>
+<button class="color" style="background:#ffdf35" data-color="#ffdf35" aria-label="أصفر"></button>
+<button class="color" style="background:#43a047" data-color="#43a047" aria-label="أخضر"></button>
+<button class="color" style="background:#2196f3" data-color="#2196f3" aria-label="أزرق"></button>
+<button class="color" style="background:#8e44ad" data-color="#8e44ad" aria-label="بنفسجي"></button>
+<button class="color" style="background:#ff75a0" data-color="#ff75a0" aria-label="وردي"></button>
+<button class="color" style="background:#795548" data-color="#795548" aria-label="بني"></button>
+<button class="color" style="background:#222" data-color="#222" aria-label="أسود"></button>
+</div>
+
+<div class="paint-tools">
+<button id="eraser">🧽 الممحاة</button>
+<button id="undo">↩ تراجع</button>
+<button id="clearPaint">🗑 مسح الألوان</button>
+<button class="primary" id="finishPaint">🌟 انتهيت من التلوين</button>
+</div>
+
+<div class="paint-sounds">
+<button id="paintLetterName">🔊 اسم الحرف</button>
+<button id="paintLetterSound">🎵 صوت الحرف</button>
+<button id="paintObjectSound">🗣️ اسم الصورة</button>
+</div>
+<div class="paint-result" id="paintResult"></div>
 </div>
 </section>
 
-<!-- عالم البيانو والفونكس -->
+<!-- الصفحة الثالثة: البيانو والفونكس -->
 <section id="pianoPage" class="page">
-<div class="panel">
+<div class="piano-header">
 <h2>🎹 Piano Phonics</h2>
-<p class="muted">تعلمي الحروف مع نغمات البيانو.</p>
-<div class="piano-card">
-<div class="piano-letter" id="pianoBigLetter">A a</div>
-<div class="emoji" id="pianoEmoji">🍎</div>
-<h2 id="pianoWord">Apple</h2>
-<p id="pianoMeaning">تفاحة</p>
-<div class="sound-buttons">
-<button onclick="pianoSpeak('name')">🔊 Letter Name</button>
-<button onclick="pianoSpeak('sound')">🎵 Letter Sound</button>
-<button onclick="pianoSpeak('example')">🗣️ Example</button>
+<p>Let's learn English with music!</p>
+<p>هيا نتعلم الحروف وأصواتها بالموسيقى</p>
 </div>
-<div class="sound-buttons">
-<button onclick="pianoMove(-1)">السابق</button>
-<button onclick="pianoMove(1)">التالي</button>
-</div>
-</div>
-<h3 style="text-align:center">اختاري حرفًا</h3>
-<div class="letters-grid" id="pianoLetters"></div>
-</div>
+
 <div class="panel">
-<h2>🎼 اعزفي على البيانو</h2>
-<p class="muted">اضغطي على المفاتيح لسماع النغمات.</p>
-<div class="piano-keys" id="pianoKeys"></div>
+<div class="piano-current">
+<div>الحرف الحالي</div>
+<div class="piano-big" id="pianoBigLetter">A a</div>
+<div class="piano-emoji" id="pianoEmoji">🍎</div>
+<div class="piano-word" id="pianoWord">Apple</div>
+<div id="pianoMeaning">تفاحة</div>
+</div>
+
+<div class="piano-actions">
+<button class="piano-action piano-name" id="pianoPlayName">
+🔊 Letter Name<small>اسم الحرف</small>
+</button>
+<button class="piano-action piano-sound" id="pianoPlaySound">
+🎵 Letter Sound<small>صوت الحرف</small>
+</button>
+<button class="piano-action piano-example" id="pianoPlayExample">
+🗣️ Example<small>نطق المثال</small>
+</button>
+</div>
+<p class="hint">اضغطي على أي زر لسماع النطق مع نغمة البيانو 🎹</p>
+</div>
+
+<div class="panel">
+<h2 style="text-align:center;color:#5147bb">🔤 اختاري حرفك</h2>
+<div class="piano-keyboard" id="pianoLetters"></div>
+<div class="piano-nav">
+<button id="pianoPrev">السابق</button>
+<button id="pianoNext">التالي</button>
+</div>
+</div>
+
+<div class="panel">
+<h2 style="text-align:center;color:#5147bb">🎹 Piano Keyboard</h2>
+<p style="text-align:center">اضغطي على مفاتيح البيانو لسماع النغمات الموسيقية.</p>
+<div class="piano-board">
+<h3>MY LITTLE PIANO 🎼</h3>
+<div class="music-keys" id="musicKeys"></div>
+</div>
+</div>
+
+<div class="piano-footer">
+⭐ Excellent! You are a phonics superstar! ⭐
+<br>تعلم، اسمع، كرر، واستمتع!
 </div>
 </section>
 </main>
 
-<footer>🌟 Toto English Adventure</footer>
+<footer>💜 تعلّم، استمع، العب، ولوّن مع Toto English Adventure</footer>
 
 <script>
+/* =========================================
+   البيانات المشتركة للحروف
+========================================= */
+
 const data=[
-['A','إيه','أَ قصيرة','Apple','تفاحة','🍎','æ','/æ/'],
-['B','بي','بْ','Ball','كرة','⚽','b','/b/'],
-['C','سي','كْ','Cat','قطة','🐱','k','/k/'],
-['D','دي','دْ','Dog','كلب','🐶','d','/d/'],
-['E','إي','إِ قصيرة','Egg','بيضة','🥚','e','/ɛ/'],
-['F','إف','فْ','Fish','سمكة','🐠','f','/f/'],
-['G','جي','جْ قوية','Goat','ماعز','🐐','g','/ɡ/'],
-['H','إيتش','هـ','Hat','قبعة','🎩','h','/h/'],
-['I','آي','إِ قصيرة','Ink','حبر','🖋️','i','/ɪ/'],
-['J','جاي','جْ','Jam','مربى','🍓','j','/dʒ/'],
-['K','كاي','كْ','Kite','طائرة ورقية','🪁','k','/k/'],
-['L','إل','لْ','Lemon','ليمونة','🍋','l','/l/'],
-['M','إم','مْ','Moon','قمر','🌙','m','/m/'],
-['N','إن','نْ','Nest','عش','🪺','n','/n/'],
-['O','أو','أُ قصيرة','Orange','برتقالة','🍊','o','/ɒ/'],
-['P','پي','پْ','Pig','خنزير','🐷','p','/p/'],
-['Q','كيو','كْو','Queen','ملكة','👸','kw','/kw/'],
-['R','آر','رْ','Rabbit','أرنب','🐰','r','/r/'],
-['S','إس','سْ','Sun','شمس','☀️','s','/s/'],
-['T','تي','تْ','Tiger','نمر','🐯','t','/t/'],
-['U','يو','أَ قصيرة','Umbrella','مظلة','☂️','u','/ʌ/'],
-['V','ڤي','ڤْ','Van','سيارة نقل','🚐','v','/v/'],
-['W','دَبِل يو','وْ','Watch','ساعة يد','⌚','w','/w/'],
-['X','إكس','كْس','Box','صندوق','📦','ks','/ks/'],
-['Y','واي','يْ','Yellow','أصفر','💛','y','/j/'],
-['Z','زِد','زْ','Zebra','حمار وحشي','🦓','z','/z/']
+['A','إيه','أَ','Apple','تفاحة','🍎'],
+['B','بي','بْ','Ball','كرة','⚽'],
+['C','سي','كْ','Cat','قطة','🐱'],
+['D','دي','دْ','Dog','كلب','🐶'],
+['E','إي','إِ قصيرة','Egg','بيضة','🥚'],
+['F','إف','فْ','Fish','سمكة','🐠'],
+['G','جي','جْ قوية','Goat','ماعز','🐐'],
+['H','إيتش','هـ','Hat','قبعة','🎩'],
+['I','آي','إِ قصيرة','Ink','حبر','🖋️'],
+['J','جاي','جْ','Jam','مربى','🍓'],
+['K','كاي','كْ','Kite','طائرة ورقية','🪁'],
+['L','إل','لْ','Lemon','ليمونة','🍋'],
+['M','إم','مْ','Moon','قمر','🌙'],
+['N','إن','نْ','Nest','عش','🪺'],
+['O','أو','أُ قصيرة','Orange','برتقالة','🍊'],
+['P','پي','پْ','Pig','خنزير','🐷'],
+['Q','كيو','كْو','Queen','ملكة','👸'],
+['R','آر','رْ','Rabbit','أرنب','🐰'],
+['S','إس','سْ','Sun','شمس','☀️'],
+['T','تي','تْ','Tiger','نمر','🐯'],
+['U','يو','أَ قصيرة','Umbrella','مظلة','☂️'],
+['V','ڤي','ڤْ','Van','سيارة نقل','🚐'],
+['W','دَبِل يو','وْ','Watch','ساعة يد','⌚'],
+['X','إكس','كْس','Box','صندوق','📦'],
+['Y','واي','يْ','Yellow','أصفر','💛'],
+['Z','زِد','زْ','Zebra','حمار وحشي','🦓']
+];
+
+/* كلمات الأمثلة */
+const examples=[
+'apple','ball','cat','dog','egg','fish','goat','hat',
+'ink','jam','kite','lemon','moon','nest','orange','pig',
+'queen','rabbit','sun','top','umbrella','van','watch','box',
+'yellow','zoo'
+];
+
+/*
+   أصوات الفونكس المنفصلة.
+   هذه نصوص تقريبية لتشغيلها عبر محرك النطق في المتصفح.
+   بعض الأصوات الساكنة لا يمكن ضمان نقائها بواسطة TTS.
+   لا نستخدم كلمات الأمثلة هنا حتى لا ينطق زر الصوت الكلمة كاملة.
+*/
+const phonicsSounds=[
+'ah',       // A - short a
+'b',        // B
+'k',        // C
+'d',        // D
+'eh',       // E
+'fff',      // F
+'g',        // G
+'hhh',      // H
+'ih',       // I
+'j',        // J
+'k',        // K
+'lll',      // L
+'mmm',      // M
+'nnn',      // N
+'ah',       // O - short o approximation
+'p',        // P
+'kw',       // Q
+'rrr',      // R
+'sss',      // S
+'t',        // T
+'uh',       // U
+'vvv',      // V
+'www',      // W
+'ks',       // X
+'yyy',      // Y
+'zzz'       // Z
+];
+
+/* بيانات البيانو */
+const pianoData=[
+{name:"A",sound:"ah",example:"Apple",note:261.63},
+{name:"Bee",sound:"b",example:"Ball",note:293.66},
+{name:"See",sound:"k",example:"Cat",note:329.63},
+{name:"Dee",sound:"d",example:"Dog",note:349.23},
+{name:"E",sound:"eh",example:"Egg",note:392},
+{name:"Ef",sound:"fff",example:"Fish",note:440},
+{name:"Gee",sound:"g",example:"Goat",note:493.88},
+{name:"Aitch",sound:"hhh",example:"Hat",note:523.25},
+{name:"Eye",sound:"ih",example:"Ink",note:587.33},
+{name:"Jay",sound:"j",example:"Jam",note:659.25},
+{name:"Kay",sound:"k",example:"Kite",note:698.46},
+{name:"El",sound:"lll",example:"Lemon",note:783.99},
+{name:"Em",sound:"mmm",example:"Moon",note:880},
+{name:"En",sound:"nnn",example:"Nest",note:987.77},
+{name:"Oh",sound:"ah",example:"Orange",note:1046.5},
+{name:"Pee",sound:"p",example:"Pig",note:1174.66},
+{name:"Cue",sound:"kw",example:"Queen",note:1318.51},
+{name:"Ar",sound:"rrr",example:"Rabbit",note:1396.91},
+{name:"Ess",sound:"sss",example:"Sun",note:1567.98},
+{name:"Tee",sound:"t",example:"Tiger",note:1760},
+{name:"You",sound:"uh",example:"Umbrella",note:1960},
+{name:"Vee",sound:"vvv",example:"Van",note:2093},
+{name:"Double U",sound:"www",example:"Watch",note:2349},
+{name:"Ex",sound:"ks",example:"Box",note:2637},
+{name:"Why",sound:"yyy",example:"Yellow",note:2793},
+{name:"Zee",sound:"zzz",example:"Zebra",note:3136}
 ];
 
 const $=id=>document.getElementById(id);
-let current=0,learned=new Set(),speechVersion=0;
 
-function showPage(page){
- stopSpeech();
- ['letters','paint','piano'].forEach(p=>{
-  $(p+'Page').classList.toggle('active',p===page);
-  $('nav'+p.charAt(0).toUpperCase()+p.slice(1)).classList.toggle('active',p===page);
- });
- window.scrollTo({top:0,behavior:'smooth'});
-}
+let current=0;
+let learned=new Set();
+let score=0;
+let gameIndex=0;
+let pianoCurrent=0;
+let audioContext=null;
+let speechQueueToken=0;
 
-/* نظام النطق: إلغاء أي كلام سابق قبل بدء كلام جديد */
+/* =========================================
+   نظام النطق - إصلاح التكرار
+========================================= */
+
+/* إيقاف أي نطق سابق قبل تشغيل الجديد */
 function stopSpeech(){
- speechVersion++;
- if('speechSynthesis' in window)window.speechSynthesis.cancel();
-}
-function speak(text,rate=.82){
- if(!('speechSynthesis' in window)){
-  alert('النطق غير مدعوم في هذا المتصفح');return;
+ speechQueueToken++;
+ if('speechSynthesis' in window){
+  window.speechSynthesis.cancel();
  }
+}
+
+/* تشغيل جملة واحدة فقط */
+function speak(text,rate=.8){
+ if(!('speechSynthesis' in window))return;
+
  stopSpeech();
- const version=speechVersion;
- const utterance=new SpeechSynthesisUtterance(text);
+
+ const utterance=new SpeechSynthesisUtterance(String(text));
  utterance.lang='en-US';
  utterance.rate=rate;
- utterance.pitch=1;
+ utterance.pitch=1.05;
  utterance.volume=1;
- if(version===speechVersion)window.speechSynthesis.speak(utterance);
-}
-function speakLetterName(){speak(data[current][0],.78)}
-function speakLetterSound(){speak(data[current][6],.72)}
-function speakWord(){speak(data[current][3],.85)}
 
-function speakLesson(){
+ window.speechSynthesis.speak(utterance);
+}
+
+/* اسم الحرف */
+function speakName(i){
+ speak(data[i][0],.78);
+}
+
+/* صوت الحرف فقط - لا ينطق كلمة المثال */
+function speakPhonics(i){
+ speak(phonicsSounds[i],.72);
+}
+
+/* نطق كلمة المثال */
+function speakWord(i){
+ speak(data[i][3],.78);
+}
+
+/* =========================================
+   الموسيقى
+========================================= */
+
+function playNote(freq){
+ try{
+  if(!audioContext){
+   audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(audioContext.state==="suspended"){
+   audioContext.resume();
+  }
+
+  const now=audioContext.currentTime;
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="triangle";
+  oscillator.frequency.setValueAtTime(freq,now);
+
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.18,now+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.7);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now+.72);
+ }catch(error){
+  console.log("Audio error:",error);
+ }
+}
+
+function pianoSpeak(text,freq){
  stopSpeech();
- const version=speechVersion;
- const parts=[data[current][0],data[current][6],data[current][3]];
- let index=0;
- function playNext(){
-  if(version!==speechVersion||index>=parts.length)return;
-  const u=new SpeechSynthesisUtterance(parts[index++]);
-  u.lang='en-US';u.rate=.8;
-  u.onend=playNext;
-  window.speechSynthesis.speak(u);
- }
- playNext();
+ playNote(freq);
+
+ setTimeout(()=>{
+  speak(text,.78);
+ },180);
 }
 
-function renderLetters(){
- $('lettersGrid').innerHTML='';
- data.forEach((d,i)=>{
-  const b=document.createElement('button');
-  b.className='letter-card'+(i===current?' selected':'');
-  b.innerHTML='<strong>'+d[0]+' '+d[0].toLowerCase()+'</strong><small>'+d[3]+'</small>';
-  b.onclick=()=>selectLetter(i);
-  $('lettersGrid').appendChild(b);
- });
-}
-function selectLetter(i){
- current=i;
- const d=data[i];
- $('bigLetter').textContent=d[0]+' '+d[0].toLowerCase();
- $('letterEmoji').textContent=d[5];
- $('letterWord').textContent=d[3];
- $('letterMeaning').textContent=d[4];
- $('letterTitle').textContent='حرف '+d[0];
- $('letterNameArabic').textContent='اسم الحرف: '+d[1];
- $('letterSoundArabic').textContent='صوت الحرف: '+d[2]+' '+d[7];
- learned.add(i);
- $('progressBar').style.width=(learned.size/26*100)+'%';
- $('progressText').textContent='تعلمتِ '+learned.size+' من 26 حرفًا';
- renderLetters();
-}
+/* =========================================
+   التنقل بين العوالم
+========================================= */
 
-/* لعبة الحروف */
-let gameIndex=0,score=0;
-function newQuestion(){
- gameIndex=Math.floor(Math.random()*26);
- const d=data[gameIndex];
- $('gameQuestion').textContent='ما الحرف الذي تبدأ به كلمة '+d[3]+'؟ '+d[5];
- let choices=[gameIndex];
- while(choices.length<3){
-  const n=Math.floor(Math.random()*26);
-  if(!choices.includes(n))choices.push(n);
- }
- choices.sort(()=>Math.random()-.5);
- $('gameOptions').innerHTML='';
- choices.forEach(i=>{
-  const b=document.createElement('button');
-  b.textContent=data[i][0];
-  b.onclick=()=>checkAnswer(i);
-  $('gameOptions').appendChild(b);
- });
- $('gameFeedback').textContent='';
-}
-function checkAnswer(i){
- if(i===gameIndex){
-  score++;
-  $('gameFeedback').textContent='🌟 Excellent! إجابة صحيحة';
-  $('gameFeedback').style.color='#18a779';
- }else{
-  $('gameFeedback').textContent='حاولي مرة أخرى ❤️';
-  $('gameFeedback').style.color='#e16a83';
- }
- $('gameScore').textContent='⭐ النقاط: '+score;
-}
-function speakGameWord(){speak(data[gameIndex][3])}
-
-/* التلوين */
-let paintIndex=0,paintColor='#ff4f81',eraser=false;
-let painting=false,lastPoint=null,undoStack=[],firstTouch=false;
-const canvas=$('paintCanvas'),ctx=canvas.getContext('2d');
-const colors=['#ff4f81','#ffb52e','#54c9a0','#4984ec','#9a65dd','#f4d03f','#38b9c7','#8bc34a','#222222','#ffffff'];
-
-function buildPalette(){
- $('palette').innerHTML='';
- colors.forEach(c=>{
-  const b=document.createElement('button');
-  b.className='color-dot';b.style.background=c;
-  b.onclick=()=>{paintColor=c;eraser=false};
-  $('palette').appendChild(b);
- });
-}
-function setEraser(v){eraser=v}
-function setPaintLetter(i){
- paintIndex=Math.max(0,Math.min(25,i));
- $('paintSelect').value=paintIndex;
- $('paintTitle').textContent=data[paintIndex][3]+' '+data[paintIndex][5];
- drawColoringPage();
- firstTouch=false;
- $('paintMessage').textContent='';
-}
-function changePaint(n){setPaintLetter(paintIndex+n)}
-function paintSpeakName(){speak(data[paintIndex][0])}
-function paintSpeakSound(){speak(data[paintIndex][6],.72)}
-function paintSpeakWord(){speak(data[paintIndex][3])}
-
-function drawColoringPage(){
- ctx.clearRect(0,0,900,680);
- ctx.fillStyle='white';ctx.fillRect(0,0,900,680);
- ctx.lineWidth=9;ctx.lineJoin='round';ctx.lineCap='round';
- ctx.strokeStyle='#263451';ctx.fillStyle='white';
- ctx.textAlign='center';
- ctx.font='bold 65px Arial';
- ctx.fillStyle='#263451';
- ctx.fillText(data[paintIndex][0]+'  '+data[paintIndex][0].toLowerCase(),450,90);
- ctx.font='bold 42px Arial';
- ctx.fillText(data[paintIndex][3],450,150);
- ctx.fillStyle='white';ctx.strokeStyle='#263451';
- drawObject(paintIndex);
- undoStack=[];
-}
-
-function drawObject(i){
- const ellipse=(x,y,rx,ry)=>{
-  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.stroke();
- };
- const rect=(x,y,w,h,r=20)=>{
-  ctx.beginPath();
-  if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);
-  else ctx.rect(x,y,w,h);
-  ctx.fill();ctx.stroke();
- };
- const line=(x1,y1,x2,y2)=>{
-  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
- };
- const circle=(x,y,r)=>ellipse(x,y,r,r);
- const face=(x,y)=>{
-  circle(x-45,y-10,7);circle(x+45,y-10,7);
-  ctx.beginPath();ctx.arc(x,y+12,35,0,Math.PI);ctx.stroke();
- };
- ctx.lineWidth=9;ctx.strokeStyle='#263451';ctx.fillStyle='white';
- switch(i){
- case 0:ellipse(450,390,145,160);line(450,235,465,185);ellipse(520,195,38,18);break;
- case 1:circle(450,390,165);ctx.beginPath();ctx.arc(450,390,90,0,Math.PI*2);ctx.stroke();line(310,310,590,470);line(310,470,590,310);break;
- case 2:ellipse(450,390,150,135);line(335,300,325,210);line(325,210,410,270);line(565,300,575,210);line(575,210,490,270);face(450,390);break;
- case 3:ellipse(450,390,145,125);ellipse(330,330,65,85);ellipse(570,330,65,85);face(450,390);break;
- case 4:ellipse(450,390,125,175);break;
- case 5:ellipse(430,390,170,100);line(590,390,680,315);line(590,390,680,465);circle(330,365,10);break;
- case 6:ellipse(450,410,135,145);ellipse(450,265,100,95);line(380,220,350,150);line(520,220,550,150);face(450,265);break;
- case 7:rect(300,390,300,65,15);ctx.beginPath();ctx.moveTo(360,390);ctx.lineTo(400,245);ctx.lineTo(500,245);ctx.lineTo(540,390);ctx.closePath();ctx.fill();ctx.stroke();break;
- case 8:rect(350,280,200,250,20);ctx.font='bold 65px Arial';ctx.fillStyle='#263451';ctx.fillText('INK',450,430);break;
- case 9:rect(300,270,300,250,35);ellipse(450,270,150,40);ctx.font='bold 50px Arial';ctx.fillStyle='#263451';ctx.fillText('JAM',450,420);break;
- case 10:ctx.beginPath();ctx.moveTo(450,220);ctx.lineTo(600,390);ctx.lineTo(450,560);ctx.lineTo(300,390);ctx.closePath();ctx.fill();ctx.stroke();line(450,220,450,560);line(300,390,600,390);line(450,560,500,640);break;
- case 11:ellipse(450,390,190,95);line(270,390,235,370);line(630,390,665,370);break;
- case 12:ctx.beginPath();ctx.arc(450,390,170,.3,Math.PI*1.7);ctx.arc(520,340,130,Math.PI*1.6,Math.PI*.6,true);ctx.closePath();ctx.fill();ctx.stroke();break;
- case 13:for(let j=0;j<6;j++){ctx.beginPath();ctx.ellipse(450,410+j*15,180-j*9,55,0,0,Math.PI);ctx.stroke()}ellipse(400,300,45,60);ellipse(500,300,45,60);break;
- case 14:circle(450,390,150);ellipse(500,230,65,25);break;
- case 15:ellipse(450,390,145,125);ellipse(330,330,65,85);ellipse(570,330,65,85);ellipse(450,420,65,45);circle(430,420,7);circle(470,420,7);break;
- case 16:ellipse(450,410,135,145);ellipse(450,265,100,95);line(350,200,350,150);line(350,150,450,205);line(450,205,550,150);line(550,150,550,200);face(450,265);break;
- case 17:ellipse(450,390,150,135);ellipse(365,240,45,90);ellipse(535,240,45,90);face(450,390);break;
- case 18:circle(450,390,115);for(let a=0;a<8;a++){let ang=a*Math.PI/4;line(450+140*Math.cos(ang),390+140*Math.sin(ang),450+195*Math.cos(ang),390+195*Math.sin(ang))}break;
- case 19:ellipse(450,390,150,135);line(370,300,410,470);line(530,300,490,470);face(450,390);break;
- case 20:ctx.beginPath();ctx.arc(450,390,180,Math.PI,0);ctx.lineTo(450,390);ctx.closePath();ctx.fill();ctx.stroke();line(450,390,450,560);ctx.beginPath();ctx.arc(415,560,35,0,Math.PI);ctx.stroke();break;
- case 21:rect(260,330,380,180,30);rect(330,355,110,75,10);rect(455,355,120,75,10);circle(350,520,45);circle(560,520,45);break;
- case 22:rect(375,260,150,260,25);ellipse(450,390,65,65);line(450,390,450,340);line(450,390,490,410);break;
- case 23:ctx.beginPath();ctx.moveTo(300,320);ctx.lineTo(450,245);ctx.lineTo(600,320);ctx.lineTo(600,490);ctx.lineTo(450,565);ctx.lineTo(300,490);ctx.closePath();ctx.fill();ctx.stroke();line(450,245,450,565);line(300,320,450,395);line(600,320,450,395);break;
- case 24:ctx.font='bold 150px Arial';ctx.fillStyle='white';ctx.strokeStyle='#263451';ctx.lineWidth=9;ctx.strokeText('Y',450,450);break;
- case 25:ellipse(450,390,150,135);ellipse(365,240,45,90);ellipse(535,240,45,90);face(450,390);line(370,300,410,470);line(530,300,490,470);break;
- }
-}
-
-function savePaint(){
- undoStack.push(ctx.getImageData(0,0,900,680));
- if(undoStack.length>30)undoStack.shift();
-}
-function undoPaint(){
- if(undoStack.length)ctx.putImageData(undoStack.pop(),0,0);
-}
-function clearPaint(){drawColoringPage()}
-function finishPaint(){
- $('paintMessage').textContent='🌟 Excellent! أحسنتِ! '+data[paintIndex][3];
- speak('Excellent! '+data[paintIndex][3]);
-}
-function pointerPosition(e){
- const r=canvas.getBoundingClientRect();
- return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
-}
-canvas.addEventListener('pointerdown',e=>{
- e.preventDefault();canvas.setPointerCapture(e.pointerId);
- savePaint();painting=true;lastPoint=pointerPosition(e);
- if(!firstTouch){firstTouch=true;$('paintMessage').textContent='Excellent! 🌟';speak('Excellent');}
-});
-canvas.addEventListener('pointermove',e=>{
- if(!painting)return;
- e.preventDefault();
- const p=pointerPosition(e);
- ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);
- ctx.strokeStyle=eraser?'#ffffff':paintColor;
- ctx.lineWidth=eraser?38:18;ctx.lineCap='round';ctx.stroke();
- lastPoint=p;
-});
-function stopPainting(){painting=false;lastPoint=null}
-canvas.addEventListener('pointerup',stopPainti
+function showPage(page){
+ 
