@@ -460,8 +460,14 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 <footer>💜 تعلّم، استمع، العب، ولوّن واعزف مع Toto English Adventure</footer>
 
-<!-- التسجيل الأصلي لأصوات الحروف -->
-<audio id="phonicsAudio" src="audio/phonics-letters.mp3" preload="auto"></audio>
+<!-- فيديو أصوات الحروف -->
+<video
+ id="phonicsVideo"
+ src="audio/phonics-letters.mp4"
+ preload="auto"
+ playsinline
+ style="display:none">
+</video>
 
 <script>
 
@@ -533,22 +539,59 @@ let score=0;
 let gameIndex=0;
 let lessonSequence=0;
 
-/* إعداد التسجيل الصوتي */
-const phonicsAudio=$('phonicsAudio');
+/* =====================================
+   توقيتات مقاطع الفيديو
+   اكتبي بداية ونهاية كل حرف بالثواني.
+   مثال: A: {start:0.00,end:1.50}
+   لا تستخدمي توقيتات تخمينية.
+===================================== */
 
-/*
- مدة التسجيل 53.545 ثانية.
- تم تقسيمه إلى 26 جزءًا متساويًا بصورة تقريبية.
- قد تختلف حدود التسجيل الفعلية قليلًا بين حرف وآخر.
-*/
-const AUDIO_DURATION=53.545;
-const LETTER_AUDIO_DURATION=AUDIO_DURATION/26;
+const LETTER_CLIPS=[
+ {start:null,end:null}, // A
+ {start:null,end:null}, // B
+ {start:null,end:null}, // C
+ {start:null,end:null}, // D
+ {start:null,end:null}, // E
+ {start:null,end:null}, // F
+ {start:null,end:null}, // G
+ {start:null,end:null}, // H
+ {start:null,end:null}, // I
+ {start:null,end:null}, // J
+ {start:null,end:null}, // K
+ {start:null,end:null}, // L
+ {start:null,end:null}, // M
+ {start:null,end:null}, // N
+ {start:null,end:null}, // O
+ {start:null,end:null}, // P
+ {start:null,end:null}, // Q
+ {start:null,end:null}, // R
+ {start:null,end:null}, // S
+ {start:null,end:null}, // T
+ {start:null,end:null}, // U
+ {start:null,end:null}, // V
+ {start:null,end:null}, // W
+ {start:null,end:null}, // X
+ {start:null,end:null}, // Y
+ {start:null,end:null}  // Z
+];
 
+/* نظام تشغيل مقطع حرف واحد من الفيديو */
+const phonicsVideo=$('phonicsVideo');
 let audioPlaybackToken=0;
+let currentClipEnd=null;
+let clipFinishHandler=null;
 
 function stopPhonicsAudio(){
  audioPlaybackToken++;
- phonicsAudio.pause();
+
+ phonicsVideo.pause();
+
+ if(clipFinishHandler){
+  phonicsVideo.removeEventListener('timeupdate',clipFinishHandler);
+  clipFinishHandler=null;
+ }
+
+ currentClipEnd=null;
 }
 
 function playPhonicsAudio(i){
@@ -556,65 +599,98 @@ function playPhonicsAudio(i){
   stopPhonicsAudio();
 
   const token=audioPlaybackToken;
-  const start=i*LETTER_AUDIO_DURATION;
-  const end=Math.min(start+LETTER_AUDIO_DURATION,AUDIO_DURATION);
+  const clip=LETTER_CLIPS[i];
+  const letter=data[i][0];
 
-  const startPlayback=()=>{
+  if(!clip || !Number.isFinite(clip.start) ||
+     !Number.isFinite(clip.end) ||
+     clip.start<0 || clip.end<=clip.start){
+
+   alert('توقيت مقطع الحرف '+letter+' لم يُحدد بعد. يجب إدخال بداية ونهاية الحرف في جدول LETTER_CLIPS.');
+   resolve();
+   return;
+  }
+
+  if(!phonicsVideo.src){
+   alert('لم يتم العثور على فيديو أصوات الحروف.');
+   resolve();
+   return;
+  }
+
+  let finished=false;
+
+  function finish(){
+   if(finished)return;
+   finished=true;
+
+   phonicsVideo.pause();
+
+   if(clipFinishHandler){
+    phonicsVideo.removeEventListener('timeupdate',clipFinishHandler);
+    clipFinishHandler=null;
+   }
+
+   if(token===audioPlaybackToken){
+    currentClipEnd=null;
+   }
+
+   resolve();
+  }
+
+  function startClip(){
    if(token!==audioPlaybackToken){
     resolve();
     return;
    }
 
-   phonicsAudio.pause();
-   phonicsAudio.currentTime=start;
-
-   const finish=()=>{
-    if(token!==audioPlaybackToken)return;
-    phonicsAudio.pause();
-    phonicsAudio.removeEventListener('timeupdate',checkEnd);
-    resolve();
-   };
-
-   const checkEnd=()=>{
-    if(phonicsAudio.currentTime>=end)finish();
-   };
-
-   phonicsAudio.addEventListener('timeupdate',checkEnd);
-
-   const playPromise=phonicsAudio.play();
-   if(playPromise && playPromise.catch){
-    playPromise.catch(()=>{
-     phonicsAudio.removeEventListener('timeupdate',checkEnd);
-     resolve();
-     alert('لم يتم العثور على ملف الصوت. تأكدي من وجود audio/phonics-letters.mp3 بجانب index.html');
-    });
+   if(clip.end>phonicsVideo.duration){
+    alert('نهاية مقطع '+letter+' تتجاوز مدة الفيديو.');
+    finish();
+    return;
    }
 
-   setTimeout(()=>{
-    if(token===audioPlaybackToken)finish();
-   },Math.ceil(LETTER_AUDIO_DURATION*1000)+300);
-  };
+   phonicsVideo.currentTime=clip.start;
+   currentClipEnd=clip.end;
 
-  if(phonicsAudio.readyState>=1){
-   startPlayback();
+   clipFinishHandler=()=>{
+    if(token!==audioPlaybackToken)return;
+
+    if(phonicsVideo.currentTime>=currentClipEnd){
+     finish();
+    }
+   };
+
+   phonicsVideo.addEventListener('timeupdate',clipFinishHandler);
+
+   phonicsVideo.play().catch(()=>{
+    finish();
+    alert('تعذر تشغيل الفيديو. تأكدي من رفعه في audio/phonics-letters.mp4');
+   });
+  }
+
+  if(phonicsVideo.readyState>=1){
+   startClip();
   }else{
-   phonicsAudio.addEventListener('loadedmetadata',startPlayback,{once:true});
-   phonicsAudio.addEventListener('error',()=>{
-    resolve();
-    alert('تعذر تحميل ملف أصوات الحروف. راجعي مسار الملف الصوتي.');
+   phonicsVideo.addEventListener('loadedmetadata',startClip,{once:true});
+   phonicsVideo.addEventListener('error',()=>{
+    if(token===audioPlaybackToken){
+     alert('تعذر تحميل فيديو أصوات الحروف. راجعي مسار الملف.');
+     finish();
+    }
    },{once:true});
   }
  });
 }
 
-/* نظام النطق الآلي للاسم والكلمة */
+/* نطق اسم الحرف والكلمة */
 function speak(text,rate=.8){
+ stopPhonicsAudio();
+
  if(!('speechSynthesis' in window)){
   alert('النطق غير متاح في هذا المتصفح.');
   return;
  }
 
- stopPhonicsAudio();
  speechSynthesis.cancel();
 
  const utterance=new SpeechSynthesisUtterance(String(text));
@@ -628,9 +704,8 @@ function speakName(i){
  speak(data[i][0]);
 }
 
-/* هنا يتم تشغيل التسجيل الحقيقي لصوت الحرف */
 function speakPhonics(i){
- playPhonicsAudio(i);
+ return playPhonicsAudio(i);
 }
 
 function speakWord(i){
@@ -755,7 +830,7 @@ function newGameQuestion(){
 $('newQuestion').onclick=newGameQuestion;
 $('hearQuestion').onclick=()=>speakWord(gameIndex);
 
-/* سماع الدرس كاملًا: اسم الحرف ثم صوت الحرف من التسجيل ثم المثال */
+/* سماع الدرس كاملًا */
 $('listenLesson').onclick=async()=>{
  lessonSequence++;
  const sequence=lessonSequence;
@@ -799,7 +874,7 @@ $('stopVoice').onclick=()=>{
  if('speechSynthesis' in window)speechSynthesis.cancel();
 };
 
-/* التنقل بين العوالم الثلاثة */
+/* التنقل بين العوالم */
 function showPage(page){
  lessonSequence++;
  stopPhonicsAudio();
@@ -821,7 +896,7 @@ $('navLetters').onclick=()=>showPage('letters');
 $('navPaint').onclick=()=>showPage('paint');
 $('navPiano').onclick=()=>showPage('piano');
 
-/* عالم التلوين - الرسومات الأصلية */
+/* عالم التلوين */
 const canvas=$('paintCanvas');
 const ctx=canvas.getContext('2d');
 
@@ -868,7 +943,7 @@ function path(points,close=true){
  ctx.stroke();
 }
 
-/* رسم صورة مختلفة لكل حرف */
+/* رسومات الحروف */
 function drawObject(i){
  ctx.save();
  ctx.lineWidth=8;
@@ -1197,7 +1272,7 @@ $('undo').onclick=()=>{
  ctx.putImageData(undoStack.pop(),0,0);
 };
 
-/* مسح التلوين وإعادة الرسمة */
+/* مسح التلوين */
 $('clearPaint').onclick=drawColoringPage;
 
 /* سماعات المرسم */
@@ -1212,7 +1287,7 @@ $('finishPaint').onclick=()=>{
  speak('Excellent! You colored the '+word+'!');
 };
 
-/* عالم البيانو والفونكس */
+/* عالم البيانو */
 let pianoAudioContext=null;
 
 function pianoPlayNote(frequency,duration=.7){
@@ -1273,15 +1348,14 @@ function pianoSpeak(text){
  setTimeout(()=>speak(text),180);
 }
 
-/* أزرار النطق الثلاثة */
+/* أزرار النطق */
 $('pianoPlayName').onclick=()=>{
  pianoSpeak(data[pianoCurrent][0]);
 };
 
-/* زر صوت الحرف يشغّل المقطع الخاص بالحرف الحالي */
+/* صوت الحرف المحدد فقط */
 $('pianoPlaySound').onclick=()=>{
- pianoPlayNote(pianoData[pianoCurrent].note);
- setTimeout(()=>speakPhonics(pianoCurrent),180);
+ speakPhonics(pianoCurrent);
 };
 
 $('pianoPlayExample').onclick=()=>{
