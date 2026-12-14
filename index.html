@@ -312,7 +312,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <div class="big-letter" id="bigLetter">A a</div>
    <div class="info-row">
     <b id="letterName">اسم الحرف: إيه</b>
-    <b id="letterSound">صوت الحرف: أَ</b>
+    <b id="letterSound">صوت الحرف: /æ/</b>
    </div>
    <div class="lesson-word" id="lessonWord">Apple</div>
    <div class="lesson-meaning" id="lessonMeaning">تفاحة</div>
@@ -342,6 +342,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="hearQuestion">🔊 اسمعي الكلمة</button>
   </div>
  </section>
+
 </section>
 
 <!-- عالم التلوين -->
@@ -430,6 +431,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
     <small>نطق المثال</small>
    </button>
   </div>
+
   <p class="hint">اضغطي على أي زر لسماع النطق مع نغمة البيانو 🎹</p>
   <div class="piano-message" id="pianoMessage"></div>
  </div>
@@ -464,52 +466,45 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 <script>
 
-/* =====================================
-   بيانات الحروف الأصلية
-===================================== */
+/* بيانات الحروف:
+   اسم الحرف منفصل عن الصوت الأساسي.
+   الرموز الصوتية مكتوبة برموز IPA.
+*/
 
 const data=[
-['A','إيه','أَ','Apple','تفاحة','🍎'],
-['B','بي','بْ','Ball','كرة','⚽'],
-['C','سي','كْ','Cat','قطة','🐱'],
-['D','دي','دْ','Dog','كلب','🐶'],
-['E','إي','إِ قصيرة','Egg','بيضة','🥚'],
-['F','إف','فْ','Fish','سمكة','🐠'],
-['G','جي','جْ قوية','Goat','ماعز','🐐'],
-['H','إيتش','هـ','Hat','قبعة','🎩'],
-['I','آي','إِ قصيرة','Ink','حبر','🖋️'],
-['J','جاي','جْ','Jam','مربى','🍓'],
-['K','كاي','كْ','Kite','طائرة ورقية','🪁'],
-['L','إل','لْ','Lemon','ليمونة','🍋'],
-['M','إم','مْ','Moon','قمر','🌙'],
-['N','إن','نْ','Nest','عش','🪺'],
-['O','أو','أُ قصيرة','Orange','برتقالة','🍊'],
-['P','پي','پْ','Pig','خنزير','🐷'],
-['Q','كيو','كْو','Queen','ملكة','👸'],
-['R','آر','رْ','Rabbit','أرنب','🐰'],
-['S','إس','سْ','Sun','شمس','☀️'],
-['T','تي','تْ','Tiger','نمر','🐯'],
-['U','يو','أَ قصيرة','Umbrella','مظلة','☂️'],
-['V','ڤي','ڤْ','Van','سيارة نقل','🚐'],
-['W','دَبِل يو','وْ','Watch','ساعة يد','⌚'],
-['X','إكس','كْس','Box','صندوق','📦'],
-['Y','واي','يْ','Yellow','أصفر','💛'],
-['Z','زِد','زْ','Zebra','حمار وحشي','🦓']
+['A','إيه','/æ/','Apple','تفاحة','🍎'],
+['B','بي','/b/','Ball','كرة','⚽'],
+['C','سي','/k/','Cat','قطة','🐱'],
+['D','دي','/d/','Dog','كلب','🐶'],
+['E','إي','/ɛ/','Egg','بيضة','🥚'],
+['F','إف','/f/','Fish','سمكة','🐠'],
+['G','جي','/g/','Goat','ماعز','🐐'],
+['H','إيتش','/h/','Hat','قبعة','🎩'],
+['I','آي','/ɪ/','Ink','حبر','🖋️'],
+['J','جاي','/dʒ/','Jam','مربى','🍓'],
+['K','كاي','/k/','Kite','طائرة ورقية','🪁'],
+['L','إل','/l/','Lemon','ليمونة','🍋'],
+['M','إم','/m/','Moon','قمر','🌙'],
+['N','إن','/n/','Nest','عش','🪺'],
+['O','أو','/ɒ/','Orange','برتقالة','🍊'],
+['P','پي','/p/','Pig','خنزير','🐷'],
+['Q','كيو','/kw/','Queen','ملكة','👸'],
+['R','آر','/r/','Rabbit','أرنب','🐰'],
+['S','إس','/s/','Sun','شمس','☀️'],
+['T','تي','/t/','Tiger','نمر','🐯'],
+['U','يو','/ʌ/','Umbrella','مظلة','☂️'],
+['V','ڤي','/v/','Van','سيارة نقل','🚐'],
+['W','دَبِل يو','/w/','Watch','ساعة يد','⌚'],
+['X','إكس','/ks/','Box','صندوق','📦'],
+['Y','واي','/j/','Yellow','أصفر','💛'],
+['Z','زِد','/z/','Zebra','حمار وحشي','🦓']
 ];
 
-/* كلمات الأمثلة */
-const phonics=data.map(d=>d[3]);
-
-/*
-   أصوات الحروف:
-   هذه رموز صوتية تقريبية وليست كلمات أمثلة.
-   نستخدمها منفصلة عن أسماء الكلمات.
+/* أمثلة النطق:
+   نكرر الكلمة المثال ثلاث مرات لتوضيح صوت الحرف الأول.
+   هذا أكثر موثوقية من محاولة قراءة رموز IPA آليًا.
 */
-const letterSounds=[
-"æ","b","k","d","ɛ","f","g","h",
-"ɪ","dʒ","k","l","m","n","ɒ","p",
-"kw","r","s","t","ʌ","v","w","ks","j","z"
-];
+const phonics=data.map(d=>d[3]);
 
 /* بيانات البيانو */
 const pianoData=[
@@ -548,9 +543,7 @@ let learned=new Set();
 let score=0;
 let gameIndex=0;
 
-/* =====================================
-   نظام النطق
-===================================== */
+/* نظام النطق */
 
 let speechSequence=0;
 let lessonSequence=0;
@@ -576,17 +569,19 @@ function speakName(i){
  speak(data[i][0]);
 }
 
+/* نطق صوت الحرف من خلال المثال ثلاث مرات */
 function speakPhonics(i){
- speak(letterSounds[i]);
+ if(!('speechSynthesis' in window))return;
+
+ const word=data[i][3];
+ speak(word+'... '+word+'... '+word,.68);
 }
 
 function speakWord(i){
  speak(data[i][3]);
 }
 
-/* =====================================
-   بناء بطاقات الحروف
-===================================== */
+/* بناء بطاقات الحروف */
 
 function buildAlphabet(){
  $('alphabet').innerHTML=data.map((d,i)=>`
@@ -672,9 +667,7 @@ $('lessonPhonicsSound').onclick=()=>speakPhonics(current);
 $('lessonWordSound').onclick=()=>speakWord(current);
 $('heroPicture').onclick=animateHero;
 
-/* =====================================
-   لعبة صائدة الحروف
-===================================== */
+/* لعبة صائدة الحروف */
 
 function newGameQuestion(){
  gameIndex=Math.floor(Math.random()*26);
@@ -723,9 +716,7 @@ function newGameQuestion(){
 $('newQuestion').onclick=newGameQuestion;
 $('hearQuestion').onclick=()=>speakWord(gameIndex);
 
-/* =====================================
-   سماع الدرس كاملًا دون تداخل
-===================================== */
+/* سماع الدرس كاملًا دون تداخل */
 
 $('listenLesson').onclick=async()=>{
  if(!('speechSynthesis' in window))return;
@@ -743,7 +734,8 @@ $('listenLesson').onclick=async()=>{
 
   const parts=[
    data[i][0],
-   letterSounds[i],
+   data[i][3],
+   data[i][3],
    data[i][3]
   ];
 
@@ -776,9 +768,7 @@ $('stopVoice').onclick=()=>{
  }
 };
 
-/* =====================================
-   التنقل بين العوالم الثلاثة
-===================================== */
+/* التنقل بين العوالم الثلاثة */
 
 function showPage(page){
  lessonSequence++;
@@ -802,9 +792,7 @@ $('navLetters').onclick=()=>showPage('letters');
 $('navPaint').onclick=()=>showPage('paint');
 $('navPiano').onclick=()=>showPage('piano');
 
-/* =====================================
-   عالم التلوين - الرسومات الأصلية
-===================================== */
+/* عالم التلوين - الرسومات الأصلية */
 
 const canvas=$('paintCanvas');
 const ctx=canvas.getContext('2d');
@@ -872,7 +860,7 @@ function drawObject(i){
 
  switch(i){
 
- case 0: // Apple
+ case 0:
   ellipse(450,240,115,125);
   line(450,118,465,65);
 
@@ -886,7 +874,7 @@ function drawObject(i){
   line(450,130,450,115);
   break;
 
- case 1: // Ball
+ case 1:
   ellipse(450,240,145,145);
 
   ctx.beginPath();
@@ -900,7 +888,7 @@ function drawObject(i){
   line(310,240,590,240);
   break;
 
- case 2: // Cat
+ case 2:
   ellipse(450,250,105,100);
 
   path([[365,185],[365,85],[435,150]]);
@@ -917,7 +905,7 @@ function drawObject(i){
   line(465,300,520,325);
   break;
 
- case 3: // Dog
+ case 3:
   ellipse(450,250,100,100);
   ellipse(350,240,35,75);
   ellipse(550,240,35,75);
@@ -931,73 +919,63 @@ function drawObject(i){
   ctx.stroke();
   break;
 
- case 4: // Egg
+ case 4:
   ctx.beginPath();
   ctx.ellipse(450,235,110,150,0,0,Math.PI*2);
   ctx.fill();
   ctx.stroke();
   break;
 
- case 5: // Fish
+ case 5:
   ellipse(430,245,120,75);
-
   path([[540,245],[630,170],[630,320]]);
-
   ellipse(365,230,9,10);
-
   path([[420,245],[465,210],[465,280]]);
   break;
 
- case 6: // Goat
+ case 6:
   ellipse(450,245,95,90);
-
   ellipse(380,155,28,55);
   ellipse(520,155,28,55);
-
   line(420,170,400,95);
   line(480,170,500,95);
-
   ellipse(415,240,9,12);
   ellipse(485,240,9,12);
   ellipse(450,280,18,13);
   break;
 
- case 7: // Hat
+ case 7:
   ctx.beginPath();
   ctx.ellipse(450,310,170,40,0,0,Math.PI*2);
   ctx.fill();
   ctx.stroke();
-
   rect(365,120,170,190,22);
   line(370,200,530,200);
   break;
 
- case 8: // Ink bottle
+ case 8:
   rect(350,190,200,210,25);
   rect(385,130,130,60,10);
   rect(395,95,110,35,5);
   line(380,270,520,270);
   break;
 
- case 9: // Jam jar
+ case 9:
   rect(345,180,210,230,25);
   rect(330,145,240,45,10);
-
   line(365,250,535,250);
   line(365,300,535,300);
   break;
 
- case 10: // Kite
+ case 10:
   path([[450,65],[585,235],[450,405],[315,235]]);
-
   line(450,65,450,405);
   line(315,235,585,235);
   line(450,405,480,520);
-
   path([[480,455],[510,475],[485,495]]);
   break;
 
- case 11: // Lemon
+ case 11:
   ctx.beginPath();
   ctx.moveTo(320,245);
   ctx.quadraticCurveTo(380,110,500,165);
@@ -1005,12 +983,11 @@ function drawObject(i){
   ctx.quadraticCurveTo(370,385,320,245);
   ctx.fill();
   ctx.stroke();
-
   line(320,245,290,230);
   line(500,165,530,145);
   break;
 
- case 12: // Moon
+ case 12:
   ctx.beginPath();
   ctx.arc(440,240,145,-1.2,1.2);
   ctx.arc(520,200,125,1.5,4.5,true);
@@ -1019,7 +996,7 @@ function drawObject(i){
   ctx.stroke();
   break;
 
- case 13: // Nest
+ case 13:
   ellipse(450,300,155,70);
 
   for(let j=0;j<7;j++){
@@ -1031,9 +1008,8 @@ function drawObject(i){
   ellipse(450,220,45,55);
   break;
 
- case 14: // Orange
+ case 14:
   ellipse(450,245,125,125);
-
   line(450,120,465,85);
 
   ctx.beginPath();
@@ -1042,50 +1018,41 @@ function drawObject(i){
   ctx.stroke();
   break;
 
- case 15: // Pig
+ case 15:
   ellipse(450,245,120,115);
   ellipse(450,280,65,42);
-
   ellipse(430,280,10,14);
   ellipse(470,280,10,14);
-
   path([[365,170],[380,100],[425,155]]);
   path([[535,170],[520,100],[475,155]]);
-
   ellipse(415,225,10,13);
   ellipse(485,225,10,13);
-
   line(390,355,390,400);
   line(510,355,510,400);
   break;
 
- case 16: // Queen crown
+ case 16:
   path([[320,350],[350,145],[420,245],[450,110],
         [490,245],[560,145],[580,350]]);
-
   line(320,350,580,350);
   rect(325,350,250,65,8);
-
   ellipse(350,145,15,15);
   ellipse(450,110,17,17);
   ellipse(560,145,15,15);
   break;
 
- case 17: // Rabbit
+ case 17:
   ellipse(450,285,90,85);
-
   ellipse(400,120,32,105);
   ellipse(500,120,32,105);
-
   ellipse(420,275,9,12);
   ellipse(480,275,9,12);
   ellipse(450,310,15,12);
-
   ellipse(375,360,25,25);
   ellipse(525,360,25,25);
   break;
 
- case 18: // Sun
+ case 18:
   ellipse(450,245,95,95);
 
   for(let a=0;a<8;a++){
@@ -1100,85 +1067,70 @@ function drawObject(i){
   }
   break;
 
- case 19: // Tiger
+ case 19:
   ellipse(450,245,120,110);
-
   path([[350,175],[360,100],[420,160]]);
   path([[550,175],[540,100],[480,160]]);
-
   ellipse(415,235,10,12);
   ellipse(485,235,10,12);
   ellipse(450,275,22,16);
-
   line(370,205,400,225);
   line(530,205,500,225);
   line(380,285,410,275);
   line(520,285,490,275);
   break;
 
- case 20: // Umbrella
+ case 20:
   ctx.beginPath();
   ctx.arc(450,250,155,Math.PI,0);
   ctx.lineTo(605,250);
-
   ctx.quadraticCurveTo(565,295,525,250);
   ctx.quadraticCurveTo(485,295,450,250);
   ctx.quadraticCurveTo(410,295,375,250);
   ctx.quadraticCurveTo(335,295,295,250);
-
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
-
   line(450,95,450,450);
-
   ctx.beginPath();
   ctx.arc(420,450,30,0,Math.PI);
   ctx.stroke();
   break;
 
- case 21: // Van
+ case 21:
   path([[285,250],[345,155],[515,155],[600,250],[620,355],[285,355]]);
-
   rect(365,180,130,65,5);
   rect(505,180,70,65,5);
-
   ellipse(365,355,35,35);
   ellipse(545,355,35,35);
   break;
 
- case 22: // Watch
+ case 22:
   rect(380,40,140,130,25);
   rect(380,330,140,130,25);
-
   ellipse(450,250,115,115);
-
   line(450,250,450,170);
   line(450,250,510,285);
   break;
 
- case 23: // Box
+ case 23:
   path([[300,200],[450,120],[600,200],[450,285]]);
   path([[300,200],[300,390],[450,480],[450,285]]);
   path([[450,285],[600,200],[600,390],[450,480]]);
-
   line(450,120,450,285);
   break;
 
- case 24: // Yellow star
+ case 24:
   path([[450,75],[490,200],[625,200],[515,280],[560,410],
         [450,330],[340,410],[385,280],[275,200],[410,200]]);
   break;
 
- case 25: // Zebra
+ case 25:
   ellipse(450,245,120,115);
-
   path([[350,170],[360,95],[420,155]]);
   path([[550,170],[540,95],[480,155]]);
-
   ellipse(415,230,10,12);
   ellipse(485,230,10,12);
-
   line(370,195,420,225);
   line(530,195,480,225);
   line(365,250,410,260);
@@ -1365,11 +1317,7 @@ $('finishPaint').onclick=()=>{
  speak('Excellent! You colored the '+word+'!');
 };
 
-/* =====================================
-   عالم البيانو والفونكس
-===================================== */
-
-/* إنشاء AudioContext عند أول ضغطة */
+/* عالم البيانو والفونكس */
 
 let pianoAudioContext=null;
 
@@ -1458,7 +1406,13 @@ $('pianoPlayName').onclick=()=>{
 };
 
 $('pianoPlaySound').onclick=()=>{
- pianoSpeak(letterSounds[pianoCurrent]);
+ const word=data[pianoCurrent][3];
+ const repeated=word+'... '+word+'... '+word;
+ pianoPlayNote(pianoData[pianoCurrent].note);
+
+ setTimeout(()=>{
+  speak(repeated,.68);
+ },180);
 };
 
 $('pianoPlayExample').onclick=()=>{
@@ -1528,9 +1482,7 @@ musicNotes.forEach(([name,frequency])=>{
  $('pianoKeys').appendChild(key);
 });
 
-/* =====================================
-   تشغيل التطبيق
-===================================== */
+/* تشغيل التطبيق */
 
 buildAlphabet();
 selectLetter(0);
