@@ -10,7 +10,7 @@
 :root{
  --ink:#202c50;--muted:#75809c;--blue:#5275ed;
  --purple:#9567dc;--pink:#ff91b2;--mint:#8edfc5;
- --yellow:#ffda75;--bg:#f3f5ff;
+ --yellow:#ffda75;
 }
 *{box-sizing:border-box}
 body{
@@ -30,7 +30,6 @@ header{
  text-align:center;padding:27px 15px;color:white;
  background:linear-gradient(120deg,#4f70e6,#9567dc);
  border-radius:0 0 30px 30px;
- box-shadow:0 8px 25px #435fbd35;
 }
 header h1{margin:0 0 8px;font-size:clamp(25px,5vw,39px)}
 header p{margin:0;font-size:14px}
@@ -39,51 +38,47 @@ header p{margin:0;font-size:14px}
  display:flex;justify-content:center;gap:10px;
  flex-wrap:wrap;margin:8px 0 22px;
 }
-.nav button{padding:13px 20px;background:white}
+.nav button{padding:13px 17px;background:white}
 .nav button.active{background:#745bd5;color:white}
+#navChallenge{
+ background:#ff91b2;color:white;
+ border:2px solid white;
+ box-shadow:0 4px 14px #ff91b255;
+}
+#navChallenge.active{background:#745bd5;color:white}
 .page{display:none}
-.page.active{display:block}
+.page.active{display:block!important}
 .topline{
  display:flex;justify-content:space-between;
  align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px
 }
 .progress{
  background:white;padding:11px 16px;border-radius:15px;
- font-weight:bold;box-shadow:0 4px 14px #25365b10
+ font-weight:bold;
 }
 .progress span{color:#7658d5}
 .section-title{font-size:21px;margin:24px 2px 14px}
 .alphabet{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
  gap:12px;
 }
 .card{
  background:white;border:2px solid transparent;
  border-radius:20px;padding:12px;text-align:center;
- box-shadow:0 5px 18px #29385b0b;transition:.2s;
+ box-shadow:0 5px 18px #29385b0b;
 }
-.card.active{border-color:#927be9;transform:translateY(-3px)}
+.card.active{border-color:#927be9}
 .card-letter{
  direction:ltr;font-size:38px;font-weight:900;color:#5b70df
 }
-.card-picture{
- font-size:58px;display:block;cursor:pointer;
- transform-origin:center;
-}
-.card-picture.animate{animation:movePic .8s ease-in-out 2}
-@keyframes movePic{
- 0%,100%{transform:translateX(0) rotate(0) scale(1)}
- 25%{transform:translateX(-16px) rotate(-12deg) scale(1.12)}
- 50%{transform:translateX(14px) rotate(12deg) scale(1.15)}
- 75%{transform:translateX(-8px) rotate(-6deg)}
-}
+.card-picture{font-size:55px;display:block;cursor:pointer}
 .card-word{font-weight:bold;font-size:17px;margin:5px}
 .card-meaning{font-size:13px;color:var(--muted)}
 .card-buttons{
  display:flex;gap:5px;justify-content:center;
  flex-wrap:wrap;margin-top:10px
 }
-.card-buttons button{font-size:11px;padding:8px 9px}
+.card-buttons button{font-size:11px;padding:8px}
 .lesson{
  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px
 }
@@ -111,13 +106,6 @@ header p{margin:0;font-size:14px}
  font-size:105px;text-align:center;min-height:135px;
  display:grid;place-items:center;cursor:pointer
 }
-.hero-picture.animate{animation:runPic 1s ease-in-out}
-@keyframes runPic{
- 0%{transform:translateX(0) scale(1)}
- 30%{transform:translateX(-55px) scale(1.2) rotate(-12deg)}
- 65%{transform:translateX(55px) scale(1.2) rotate(12deg)}
- 100%{transform:translateX(0) scale(1)}
-}
 .hint{text-align:center;color:var(--muted);font-size:13px}
 .progress-line{height:8px;background:#e9edff;border-radius:20px;overflow:hidden;margin-top:12px}
 .progress-line span{display:block;height:100%;width:0;background:var(--mint);transition:.3s}
@@ -131,134 +119,76 @@ header p{margin:0;font-size:14px}
 .game-choices button{font-size:27px;min-width:80px;background:#f5f4ff}
 .feedback{text-align:center;font-weight:bold;min-height:30px;margin-top:15px}
 .stars{text-align:center;font-size:22px;color:#e5a900}
-.paint-intro{
+
+/* التلوين */
+.paint-intro,.paint-panel{
  background:white;border-radius:20px;padding:17px;
  text-align:center;margin-bottom:15px
 }
-.paint-intro h2{margin-top:0}
-.paint-panel{
- background:white;border-radius:23px;padding:15px;
- box-shadow:0 5px 18px #29385b0c
-}
-.paint-toolbar{
+.paint-toolbar,.palette,.paint-tools{
  display:flex;justify-content:center;align-items:center;
- gap:9px;flex-wrap:wrap;margin:10px 0 15px
+ gap:9px;flex-wrap:wrap;margin:15px 0
 }
 .paint-toolbar select{
  border:2px solid #e2e5f7;border-radius:12px;
- padding:10px;background:white;font-size:16px;max-width:100%
+ padding:10px;background:white;font-size:16px
 }
-.object-name{
- text-align:center;font-size:24px;font-weight:bold;color:#7658d5
-}
-.object-meaning{text-align:center;color:var(--muted);margin:5px 0 12px}
-.canvas-frame{
- border:2px dashed #dce2f6;border-radius:18px;
- overflow:hidden;background:white;touch-action:none;
-}
-#paintCanvas{
- display:block;width:100%;height:auto;
- touch-action:none;cursor:crosshair;
-}
-.palette{
- display:flex;justify-content:center;gap:11px;
- flex-wrap:wrap;margin:18px 0
-}
+.object-name{font-size:24px;font-weight:bold;color:#7658d5}
+.object-meaning{color:var(--muted);margin:5px 0 12px}
+.canvas-frame{border:2px dashed #dce2f6;border-radius:18px;overflow:hidden}
+#paintCanvas{display:block;width:100%;height:auto;touch-action:none}
 .color{
  width:39px;height:39px;border-radius:50%;padding:0;
  border:3px solid white;box-shadow:0 0 0 1px #bbb
 }
 .color.selected{outline:3px solid #536fe8;outline-offset:3px}
-.paint-tools{
- display:flex;justify-content:center;gap:8px;
- flex-wrap:wrap;margin:12px 0
-}
-.paint-tools button{background:#f0f2ff}
-.paint-sounds{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:9px;margin-top:17px
-}
-.paint-sounds button{min-height:58px;font-size:14px}
-.paint-result{
- min-height:32px;text-align:center;font-size:19px;
- font-weight:bold;color:#15966f;margin-top:14px
-}
+.paint-result{min-height:32px;color:#15966f;font-weight:bold;margin-top:14px}
+
+/* البيانو */
 .piano-heading{
  text-align:center;padding:20px;color:white;
  background:linear-gradient(120deg,#536fe8,#9567dc);
  border-radius:22px;margin-bottom:16px
 }
-.piano-heading h2{margin:0 0 8px}
 .piano-current{
  text-align:center;background:linear-gradient(135deg,#f0edff,#edf5ff);
  border-radius:20px;padding:20px
 }
-.piano-big-letter{
- direction:ltr;font-size:85px;font-weight:900;color:#6558d5
-}
+.piano-big-letter{direction:ltr;font-size:85px;font-weight:900;color:#6558d5}
 .piano-picture{font-size:65px;margin:5px}
 .piano-example{font-size:25px;font-weight:bold}
 .piano-meaning{color:var(--muted);margin-top:5px}
-.piano-actions{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:10px;margin-top:17px
-}
-.piano-action{
- min-height:75px;color:white;font-size:15px;
- border-radius:15px;padding:12px 6px
-}
-.piano-action small{display:block;margin-top:7px;font-size:12px}
+.piano-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:17px}
+.piano-action{min-height:75px;color:white;font-size:14px;border-radius:15px}
+.piano-action small{display:block;margin-top:7px}
 .piano-name{background:#4976e8}
 .piano-sound{background:#8c59d8}
 .piano-example-button{background:#19aa89}
 .piano-true{background:#e58b37}
-.piano-alphabet{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:8px;margin-top:16px
+.piano-alphabet,.piano-navigation{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px
 }
 .piano-letter-key{
- width:60px;height:82px;background:white;
- border:2px solid #e1e4f5;border-radius:12px;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- box-shadow:0 4px 0 #d8dcef
+ width:60px;height:75px;background:white;border:2px solid #e1e4f5;
+ border-radius:12px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center
 }
 .piano-letter-key strong{font-size:25px;color:#536fe8}
-.piano-letter-key span{font-size:10px;color:var(--muted);margin-top:4px}
-.piano-letter-key.active{
- background:#e9e3ff;border-color:#8e76df;
- transform:translateY(3px);box-shadow:0 1px 0 #c9b9ed
-}
-.piano-navigation{
- display:flex;justify-content:center;gap:12px;margin:15px 0
-}
+.piano-letter-key span{font-size:10px;color:var(--muted)}
+.piano-letter-key.active{background:#e9e3ff;border-color:#8e76df}
 .piano-navigation button{background:#6558d5;color:white}
-.piano-navigation button:disabled{opacity:.4;cursor:not-allowed}
-.piano-board{
- background:#24283e;border-radius:20px;padding:18px 10px 22px;
- margin-top:18px
-}
-.piano-board h3{text-align:center;color:white;margin:0 0 16px}
-.piano-keys{
- direction:ltr;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));
- gap:3px
-}
+.piano-board{background:#24283e;border-radius:20px;padding:18px 10px;margin-top:18px}
+.piano-board h3{text-align:center;color:white}
+.piano-keys{direction:ltr;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px}
 .music-key{
- height:115px;background:white;border-radius:0 0 8px 8px;
+ height:105px;background:white;border-radius:0 0 8px 8px;
  display:flex;align-items:flex-end;justify-content:center;
- padding-bottom:10px;font-weight:bold;color:#48516c;
- cursor:pointer;box-shadow:0 4px 0 #c4c7d2;
- user-select:none
+ padding-bottom:10px;font-weight:bold;cursor:pointer
 }
-.music-key:active,.music-key.active{
- background:#c9c0ff;transform:translateY(3px);
- box-shadow:0 1px 0 #999
-}
-.piano-note-label{text-align:center;color:#cfd4ec;font-size:12px;margin-top:12px}
-.piano-message{text-align:center;min-height:28px;color:#15966f;font-weight:bold;margin-top:12px}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+.music-key:active{background:#c9c0ff}
+.piano-message{text-align:center;min-height:28px;color:#15966f;margin-top:12px}
 
-/* صفحة تحدّي فاطمة الجديدة */
+/* لعبة فاطمة */
 .challenge-intro{
  background:linear-gradient(120deg,#fff0f6,#f0edff);
  border-radius:22px;padding:20px;text-align:center;margin-bottom:18px;
@@ -268,12 +198,10 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0;
 }
 .challenge-letters button{
- min-width:90px;font-size:30px;background:white;
+ min-width:100px;font-size:30px;background:white;
  border:2px solid #e4ddff;
 }
-.challenge-letters button.selected{
- background:#745bd5;color:white;
-}
+.challenge-letters button.selected{background:#745bd5;color:white}
 .challenge-stage{
  background:white;border-radius:24px;padding:20px;
  text-align:center;box-shadow:0 5px 18px #29385b0c;
@@ -297,8 +225,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 }
 .challenge-mouth{
  width:35px;height:12px;background:#d95d85;
- border-radius:5px 5px 18px 18px;
- transition:.15s;
+ border-radius:5px 5px 18px 18px;transition:.15s;
 }
 .challenge-character.talking .challenge-mouth{
  height:30px;width:29px;border-radius:50%;
@@ -308,36 +235,34 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  from{transform:scaleY(.5)}
  to{transform:scaleY(1.2)}
 }
-.challenge-object{font-size:78px;line-height:1.2}
+.challenge-object{font-size:78px;line-height:1.3}
 .challenge-word{font-size:25px;font-weight:bold;color:#6558d5}
 .challenge-meaning{color:var(--muted);margin-top:5px}
 .challenge-message{
  background:#f5f2ff;border-radius:18px;padding:17px;
- font-size:18px;line-height:1.9;margin:18px 0;
- min-height:75px;
+ font-size:18px;line-height:1.9;margin:18px 0;min-height:75px;
 }
 .challenge-buttons{
  display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
 }
 .challenge-buttons button{padding:13px 16px}
 .challenge-result{
- min-height:35px;margin-top:15px;
- color:#15966f;font-weight:bold;font-size:18px;
+ min-height:35px;margin-top:15px;color:#15966f;
+ font-weight:bold;font-size:18px;
 }
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 
 @media(max-width:650px){
  .lesson{grid-template-columns:1fr}
  .alphabet{grid-template-columns:repeat(2,minmax(0,1fr))}
  .card{padding:9px}
  .card-letter{font-size:34px}
- .card-picture{font-size:48px}
+ .card-picture{font-size:45px}
  .card-buttons button{font-size:10px;padding:7px}
- .paint-sounds{grid-template-columns:1fr}
- .piano-letter-key{width:48px;height:75px}
+ .piano-actions{grid-template-columns:repeat(2,1fr)}
+ .piano-letter-key{width:48px}
  .piano-big-letter{font-size:70px}
- .piano-actions{grid-template-columns:repeat(2,1fr);gap:6px}
- .piano-action{font-size:12px}
- .music-key{height:85px;font-size:11px}
+ .music-key{height:80px;font-size:11px}
  .challenge-character{width:165px;height:165px}
  .challenge-object{font-size:65px}
  .challenge-buttons button{width:100%}
@@ -346,7 +271,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </head>
 
 <body>
-
 <header>
  <h1>🌈 Toto English Adventure</h1>
  <p>رحلة ممتعة لتعلّم الحروف الإنجليزية وأصواتها والكلمات والموسيقى</p>
@@ -355,12 +279,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <main class="container">
 
 <nav class="nav">
- <button id="navLetters" class="active">📚 عالم الحروف</button>
- <button id="navPaint">🎨 عالم التلوين</button>
- <button id="navPiano">🎹 عالم البيانو والفونكس</button>
- <button id="navChallenge">🎭 تحدّي فاطمة</button>
+ <button id="navLetters" class="active" onclick="showPage('letters')">📚 عالم الحروف</button>
+ <button id="navPaint" onclick="showPage('paint')">🎨 عالم التلوين</button>
+ <button id="navPiano" onclick="showPage('piano')">🎹 عالم البيانو والفونكس</button>
+ <button id="navChallenge" onclick="showPage('challenge')">🎭 تحدّي فاطمة</button>
 </nav>
 
+<!-- عالم الحروف -->
 <section id="lettersPage" class="page active">
  <div class="topline">
   <div class="progress">الحروف التي تعلمتها: <span id="learned">0</span> / 26 ⭐</div>
@@ -369,7 +294,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="stopVoice">⏹ إيقاف</button>
   </div>
  </div>
-
  <h2 class="section-title">🌟 اختاري حرفًا من الحروف</h2>
  <div class="alphabet" id="alphabet"></div>
 
@@ -389,7 +313,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
     <button id="lessonWordSound">🗣️ اسم الكلمة</button>
    </div>
   </div>
-
   <div class="panel">
    <div class="hero-picture" id="heroPicture">🍎</div>
    <div class="hint">اضغطي على الصورة لتتحرك وتسمعي اسمها!</div>
@@ -411,14 +334,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  </section>
 </section>
 
+<!-- عالم التلوين -->
 <section id="paintPage" class="page">
  <div class="paint-intro">
   <h2>🎨 عالم التلوين الممتع</h2>
   <p>اختاري حرفًا، ثم لوّني الصورة بإصبعك.</p>
   <p>عندما تبدئين التلوين ستسمعين: <b>Excellent!</b> 🌟</p>
-  <p>وعندما تنتهين سيُنطق اسم الشيء الذي لوّنتِه.</p>
  </div>
-
  <div class="paint-panel">
   <div class="paint-toolbar">
    <b>اختاري الحرف:</b>
@@ -426,15 +348,12 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="paintPrevious">⬅ السابق</button>
    <button id="paintNext">التالي ➡</button>
   </div>
-
   <div class="object-name" id="objectName">Apple</div>
   <div class="object-meaning" id="objectMeaning">تفاحة</div>
-
   <div class="canvas-frame">
    <canvas id="paintCanvas" width="900" height="680"></canvas>
   </div>
-
-  <div class="palette" id="palette">
+  <div class="palette">
    <button class="color selected" style="background:#e53935" data-color="#e53935"></button>
    <button class="color" style="background:#ff9800" data-color="#ff9800"></button>
    <button class="color" style="background:#ffdf35" data-color="#ffdf35"></button>
@@ -445,32 +364,29 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button class="color" style="background:#795548" data-color="#795548"></button>
    <button class="color" style="background:#222" data-color="#222"></button>
   </div>
-
   <div class="paint-tools">
    <button id="eraser">🧽 الممحاة</button>
    <button id="undo">↩ تراجع</button>
    <button id="clearPaint">🗑 مسح الألوان</button>
    <button class="primary" id="finishPaint">🌟 انتهيت من التلوين</button>
   </div>
-
-  <div class="paint-sounds">
+  <div class="sound-buttons">
    <button id="paintLetterName">🔊 اسم الحرف</button>
    <button id="paintLetterSound">🎵 صوت الحرف</button>
    <button id="paintTruePhonics">🎧 الصوت الأمريكي</button>
    <button id="paintObjectSound">🗣️ اسم الصورة</button>
   </div>
-
   <div class="paint-result" id="paintResult"></div>
  </div>
 </section>
 
+<!-- عالم البيانو -->
 <section id="pianoPage" class="page">
  <div class="piano-heading">
   <h2>🎹 Piano Phonics</h2>
   <p>Let's learn English with music!</p>
   <p>هيا نتعلم الحروف وأصواتها بالموسيقى</p>
  </div>
-
  <div class="panel">
   <div class="piano-current">
    <div>الحرف الحالي</div>
@@ -479,18 +395,15 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <div class="piano-example" id="pianoWord">Apple</div>
    <div class="piano-meaning" id="pianoMeaning">تفاحة</div>
   </div>
-
   <div class="piano-actions">
    <button class="piano-action piano-name" id="pianoPlayName">🔊 Letter Name<small>اسم الحرف</small></button>
    <button class="piano-action piano-sound" id="pianoPlaySound">🎵 Letter Sound<small>صوت الحرف</small></button>
    <button class="piano-action piano-true" id="pianoTruePhonics">🎧 True Phonics<small>الصوت الأمريكي</small></button>
    <button class="piano-action piano-example-button" id="pianoPlayExample">🗣️ Example<small>نطق المثال</small></button>
   </div>
-
   <p class="hint">اضغطي على أي زر لسماع النطق مع نغمة البيانو 🎹</p>
   <div class="piano-message" id="pianoMessage"></div>
  </div>
-
  <div class="panel" style="margin-top:16px">
   <h2 class="section-title" style="text-align:center">🔤 اختاري حرفك</h2>
   <div class="piano-alphabet" id="pianoLetters"></div>
@@ -499,7 +412,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="pianoNext">الحرف التالي ➡</button>
   </div>
  </div>
-
  <div class="panel" style="margin-top:16px">
   <h2 class="section-title" style="text-align:center">🎹 Piano Keyboard</h2>
   <p class="hint">اضغطي على مفاتيح البيانو لسماع النغمات الموسيقية.</p>
@@ -509,11 +421,10 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <div class="piano-note-label">C – D – E – F – G – A – B</div>
   </div>
  </div>
-
  <div class="piano-message">⭐ Excellent! You are a phonics superstar! ⭐</div>
 </section>
 
-<!-- الصفحة الرابعة: تحدّي فاطمة -->
+<!-- لعبة تحدي فاطمة: صفحة مستقلة -->
 <section id="challengePage" class="page">
  <div class="challenge-intro">
   <h2>🎭 تحدّي فاطمة الذكي</h2>
@@ -531,7 +442,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
     <span class="challenge-eye"></span>
     <span class="challenge-eye"></span>
    </div>
-   <div class="challenge-mouth" id="challengeMouth"></div>
+   <div class="challenge-mouth"></div>
   </div>
 
   <div class="challenge-object" id="challengeObject">🍎</div>
@@ -549,13 +460,11 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="challengeNext">➡️ الشخصية التالية</button>
    <button id="challengeWin">🏆 فاطمة فازت!</button>
   </div>
-
   <div class="challenge-result" id="challengeResult"></div>
  </div>
 </section>
 
 </main>
-
 <footer>💜 تعلّم، استمع، العب، ولوّن واعزف مع Toto English Adventure</footer>
 
 <script>
@@ -591,68 +500,33 @@ const data=[
 const $=id=>document.getElementById(id);
 let current=0,learned=new Set(),score=0,gameIndex=0;
 let paintIndex=0,brushColor='#e53935',brushSize=22;
-let drawing=false,firstTouch=false,undoStack=[];
+let drawing=false,undoStack=[];
 let pianoCurrent=0,pianoAudioContext=null;
-let lessonSequence=0;
-
-/*
- ملفات الصوت الأمريكية:
- ضعي ملفات mp3 داخل:
- audio/phonics/A.mp3
- audio/phonics/B.mp3
- ...
- audio/phonics/Z.mp3
-*/
-
-const phonicsAudio={};
-const phonicsAudioPath=i=>'audio/phonics/'+data[i][0]+'.mp3';
-
-let activeAudio=null;
+let lessonSequence=0,activeAudio=null;
 
 function stopAllAudio(){
  if('speechSynthesis' in window)speechSynthesis.cancel();
- if(activeAudio){
-  activeAudio.pause();
-  activeAudio.currentTime=0;
-  activeAudio=null;
- }
+ if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null;}
 }
-
-function speak(text,rate=.8){
+function speak(text,rate=.8,lang='en-US'){
  stopAllAudio();
  if(!('speechSynthesis' in window))return;
  const u=new SpeechSynthesisUtterance(String(text));
- u.lang='en-US';
- u.rate=rate;
- u.pitch=1;
+ u.lang=lang;u.rate=rate;u.pitch=1;
  speechSynthesis.speak(u);
 }
-
 function speakName(i){speak(data[i][0]);}
 function speakWord(i){speak(data[i][3]);}
-
-/* النطق الأساسي: تشغيل التسجيل الصوتي المستقل */
 function speakTruePhonics(i){
  stopAllAudio();
-
- const audio=new Audio(phonicsAudioPath(i));
+ const audio=new Audio('audio/phonics/'+data[i][0]+'.mp3');
  activeAudio=audio;
- audio.preload='auto';
-
- audio.play().then(()=>{
-  $('pianoMessage').textContent='🎧 American phonics sound';
- }).catch(()=>{
-  $('pianoMessage').textContent=
-   'لم يتم العثور على التسجيل. أضيفي الملف '+data[i][0]+'.mp3 إلى مجلد audio/phonics';
+ audio.play().catch(()=>{
+  $('pianoMessage').textContent='أضيفي ملف '+data[i][0]+'.mp3 داخل audio/phonics';
  });
 }
+function speakPhonics(i){speak(data[i][3],.75);}
 
-/* صوت الحرف التعليمي بالمثال */
-function speakPhonics(i){
- speak(data[i][3],.75);
-}
-
-/* بناء بطاقات الحروف */
 function buildAlphabet(){
  $('alphabet').innerHTML=data.map((d,i)=>`
  <article class="card" data-index="${i}">
@@ -673,25 +547,22 @@ function buildAlphabet(){
   card.addEventListener('click',e=>{
    if(e.target.closest('.card-buttons'))return;
    selectLetter(i);
-   if(e.target.classList.contains('card-picture'))animateHero();
-   else speakName(i);
+   speakName(i);
   });
   card.querySelectorAll('[data-action]').forEach(btn=>{
    btn.addEventListener('click',e=>{
     e.stopPropagation();
-    const action=btn.dataset.action;
-    if(action==='name')speakName(i);
-    if(action==='phonics')speakPhonics(i);
-    if(action==='true')speakTruePhonics(i);
-    if(action==='word')speakWord(i);
+    const a=btn.dataset.action;
+    if(a==='name')speakName(i);
+    if(a==='phonics')speakPhonics(i);
+    if(a==='true')speakTruePhonics(i);
+    if(a==='word')speakWord(i);
    });
   });
  });
 }
-
 function selectLetter(i){
- current=i;
- learned.add(i);
+ current=i;learned.add(i);
  $('learned').textContent=learned.size;
  const d=data[i];
  $('bigLetter').textContent=d[0]+' '+d[0].toLowerCase();
@@ -700,52 +571,38 @@ function selectLetter(i){
  $('lessonWord').textContent=d[3];
  $('lessonMeaning').textContent=d[4];
  $('heroPicture').textContent=d[5];
- document.querySelectorAll('.card').forEach((c,n)=>{
-  c.classList.toggle('active',n===i);
- });
+ document.querySelectorAll('.card').forEach((c,n)=>c.classList.toggle('active',n===i));
 }
-
 function animateHero(){
- const p=$('heroPicture');
- p.classList.remove('animate');
- void p.offsetWidth;
- p.classList.add('animate');
+ $('heroPicture').textContent=data[current][5];
  $('runBar').style.width='100%';
- setTimeout(()=>$('runBar').style.width='0%',1100);
+ setTimeout(()=>$('runBar').style.width='0%',1000);
  speakWord(current);
 }
-
 $('lessonNameSound').onclick=()=>speakName(current);
 $('lessonPhonicsSound').onclick=()=>speakPhonics(current);
 $('truePhonicsSound').onclick=()=>speakTruePhonics(current);
 $('lessonWordSound').onclick=()=>speakWord(current);
 $('heroPicture').onclick=animateHero;
 
-/* لعبة صائدة الحروف */
 function newGameQuestion(){
  gameIndex=Math.floor(Math.random()*26);
  const d=data[gameIndex];
- $('gameQuestion').textContent=
-  'ما الحرف الأول في كلمة '+d[3]+'؟ '+d[5];
+ $('gameQuestion').textContent='ما الحرف الأول في كلمة '+d[3]+'؟ '+d[5];
  const choices=new Set([gameIndex]);
  while(choices.size<3)choices.add(Math.floor(Math.random()*26));
  const arr=[...choices].sort(()=>Math.random()-.5);
- $('gameChoices').innerHTML=arr.map(i=>
-  `<button data-answer="${i}">${data[i][0]}</button>`).join('');
+ $('gameChoices').innerHTML=arr.map(i=>`<button data-answer="${i}">${data[i][0]}</button>`).join('');
  $('feedback').textContent='';
  document.querySelectorAll('#gameChoices button').forEach(btn=>{
   btn.onclick=()=>{
-   const correct=Number(btn.dataset.answer)===gameIndex;
-   if(correct){
-    score++;
-    $('feedback').textContent='Excellent! إجابة صحيحة 🎉';
+   if(Number(btn.dataset.answer)===gameIndex){
+    score++;$('feedback').textContent='Excellent! إجابة صحيحة 🎉';
     $('feedback').style.color='#15966f';
-    $('stars').textContent='⭐ '+score;
-    speak('Excellent! '+d[3]);
+    $('stars').textContent='⭐ '+score;speak('Excellent! '+d[3]);
    }else{
     $('feedback').textContent='حاولي مرة أخرى يا بطلة 💗';
-    $('feedback').style.color='#d45d7a';
-    speak('Try again');
+    $('feedback').style.color='#d45d7a';speak('Try again');
    }
   };
  });
@@ -753,198 +610,64 @@ function newGameQuestion(){
 $('newQuestion').onclick=newGameQuestion;
 $('hearQuestion').onclick=()=>speakWord(gameIndex);
 
-/* الدرس الكامل */
 $('listenLesson').onclick=async()=>{
- lessonSequence++;
- const sequence=lessonSequence;
- stopAllAudio();
-
+ lessonSequence++;const sequence=lessonSequence;stopAllAudio();
  for(let i=0;i<26;i++){
   if(sequence!==lessonSequence)return;
   selectLetter(i);
-  const parts=[data[i][0],data[i][3]];
-  for(const part of parts){
+  for(const part of [data[i][0],data[i][3]]){
    if(sequence!==lessonSequence)return;
    await new Promise(resolve=>{
     const u=new SpeechSynthesisUtterance(part);
-    u.lang='en-US';u.rate=.75;u.pitch=1;
-    u.onend=resolve;u.onerror=resolve;
+    u.lang='en-US';u.rate=.75;u.onend=resolve;u.onerror=resolve;
     speechSynthesis.speak(u);
    });
   }
  }
 };
+$('stopVoice').onclick=()=>{lessonSequence++;stopAllAudio();};
 
-$('stopVoice').onclick=()=>{
- lessonSequence++;
- stopAllAudio();
-};
-
-/* التنقل بين العوالم */
+/* التنقل بين الصفحات الأربع */
 function showPage(page){
  lessonSequence++;
  stopAllAudio();
-
- $('lettersPage').classList.toggle('active',page==='letters');
- $('paintPage').classList.toggle('active',page==='paint');
- $('pianoPage').classList.toggle('active',page==='piano');
- $('challengePage').classList.toggle('active',page==='challenge');
-
- $('navLetters').classList.toggle('active',page==='letters');
- $('navPaint').classList.toggle('active',page==='paint');
- $('navPiano').classList.toggle('active',page==='piano');
- $('navChallenge').classList.toggle('active',page==='challenge');
-
+ const pages={
+  letters:'lettersPage',
+  paint:'paintPage',
+  piano:'pianoPage',
+  challenge:'challengePage'
+ };
+ const buttons={
+  letters:'navLetters',
+  paint:'navPaint',
+  piano:'navPiano',
+  challenge:'navChallenge'
+ };
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(pages[page])$(pages[page]).classList.add('active');
+ if(buttons[page])$(buttons[page]).classList.add('active');
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-$('navLetters').onclick=()=>showPage('letters');
-$('navPaint').onclick=()=>showPage('paint');
-$('navPiano').onclick=()=>showPage('piano');
-$('navChallenge').onclick=()=>showPage('challenge');
-
-/* عالم التلوين */
-const canvas=$('paintCanvas');
-const ctx=canvas.getContext('2d');
-
+/* التلوين */
+const canvas=$('paintCanvas'),ctx=canvas.getContext('2d');
 function drawObject(i){
- ctx.save();
- ctx.lineWidth=8;
- ctx.strokeStyle='#171717';
- ctx.fillStyle='white';
- ctx.lineJoin='round';
- ctx.lineCap='round';
-
- function ellipse(x,y,rx,ry){
-  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
-  ctx.fill();ctx.stroke();
- }
- function line(x1,y1,x2,y2){
-  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
- }
- function path(points){
-  ctx.beginPath();
-  points.forEach((p,n)=>n?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
-  ctx.closePath();ctx.fill();ctx.stroke();
- }
- function rect(x,y,w,h,r=0){
-  ctx.beginPath();
-  if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);
-  else ctx.rect(x,y,w,h);
-  ctx.fill();ctx.stroke();
- }
-
- switch(i){
- case 0:
-  ellipse(450,240,115,125);line(450,118,465,65);
-  path([[460,100],[520,35],[555,85]]);break;
- case 1:
-  ellipse(450,240,145,145);line(310,240,590,240);break;
- case 2:
-  ellipse(450,250,105,100);
-  path([[365,185],[365,85],[435,150]]);
-  path([[535,185],[535,85],[465,150]]);
-  ellipse(410,240,12,16);ellipse(490,240,12,16);
-  break;
- case 3:
-  ellipse(450,250,100,100);ellipse(350,240,35,75);
-  ellipse(550,240,35,75);ellipse(415,235,10,13);
-  ellipse(485,235,10,13);ellipse(450,275,18,13);break;
- case 4:
-  ellipse(450,235,110,150);break;
- case 5:
-  ellipse(430,245,120,75);path([[540,245],[630,170],[630,320]]);break;
- case 6:
-  ellipse(450,245,95,90);ellipse(380,155,28,55);
-  ellipse(520,155,28,55);line(420,170,400,95);
-  line(480,170,500,95);break;
- case 7:
-  ellipse(450,310,170,40);rect(365,120,170,190,22);
-  line(370,200,530,200);break;
- case 8:
-  rect(350,190,200,210,25);rect(385,130,130,60,10);
-  rect(395,95,110,35,5);break;
- case 9:
-  rect(345,180,210,230,25);rect(330,145,240,45,10);
-  line(365,250,535,250);line(365,300,535,300);break;
- case 10:
-  path([[450,65],[585,235],[450,405],[315,235]]);
-  line(450,65,450,405);line(315,235,585,235);break;
- case 11:
-  ellipse(430,245,130,85);line(320,245,290,230);break;
- case 12:
-  ellipse(450,240,145,145);break;
- case 13:
-  ellipse(450,300,155,70);
-  for(let j=0;j<7;j++)line(330+j*35,285,390+j*20,345);
-  break;
- case 14:
-  ellipse(450,245,125,125);line(450,120,465,85);break;
- case 15:
-  ellipse(450,245,120,115);ellipse(450,280,65,42);
-  ellipse(430,280,10,14);ellipse(470,280,10,14);
-  break;
- case 16:
-  path([[320,350],[350,145],[420,245],[450,110],
-  [490,245],[560,145],[580,350]]);
-  rect(325,350,250,65,8);break;
- case 17:
-  ellipse(450,285,90,85);ellipse(400,120,32,105);
-  ellipse(500,120,32,105);ellipse(420,275,9,12);
-  ellipse(480,275,9,12);break;
- case 18:
-  ellipse(450,245,95,95);
-  for(let a=0;a<8;a++){
-   const angle=a*Math.PI/4;
-   line(450+120*Math.cos(angle),245+120*Math.sin(angle),
-   450+175*Math.cos(angle),245+175*Math.sin(angle));
-  }break;
- case 19:
-  ellipse(450,245,120,110);
-  path([[350,175],[360,100],[420,160]]);
-  path([[550,175],[540,100],[480,160]]);break;
- case 20:
-  ctx.beginPath();ctx.arc(450,250,155,Math.PI,0);
-  ctx.lineTo(605,250);ctx.quadraticCurveTo(450,350,295,250);
-  ctx.closePath();ctx.fill();ctx.stroke();break;
- case 21:
-  path([[285,250],[345,155],[515,155],[600,250],[620,355],[285,355]]);
-  rect(365,180,130,65,5);rect(505,180,70,65,5);break;
- case 22:
-  rect(380,40,140,130,25);rect(380,330,140,130,25);
-  ellipse(450,250,115,115);line(450,250,450,170);break;
- case 23:
-  path([[300,200],[450,120],[600,200],[450,285]]);
-  path([[300,200],[300,390],[450,480],[450,285]]);
-  path([[450,285],[600,200],[600,390],[450,480]]);break;
- case 24:
-  path([[450,75],[490,200],[625,200],[515,280],[560,410],
-  [450,330],[340,410],[385,280],[275,200],[410,200]]);break;
- case 25:
-  ellipse(450,245,120,115);
-  path([[350,170],[360,95],[420,155]]);
-  path([[550,170],[540,95],[480,155]]);break;
- }
- ctx.restore();
-}
-
-function drawColoringPage(){
  ctx.clearRect(0,0,900,680);
  ctx.fillStyle='white';ctx.fillRect(0,0,900,680);
- undoStack=[];firstTouch=false;
- $('paintResult').textContent='';
- drawObject(paintIndex);
- ctx.save();
- ctx.strokeStyle='#171717';ctx.lineWidth=5;
- ctx.textAlign='center';ctx.direction='ltr';
- ctx.font='bold 90px Arial';
- ctx.strokeText(data[paintIndex][0],320,555);
- ctx.strokeText(data[paintIndex][0].toLowerCase(),450,555);
- ctx.font='bold 55px Arial';
- ctx.strokeText(data[paintIndex][3],450,640);
+ ctx.save();ctx.textAlign='center';ctx.direction='ltr';
+ ctx.font='300px Arial';ctx.fillStyle='white';
+ ctx.strokeStyle='#171717';ctx.lineWidth=8;
+ ctx.strokeText(data[i][5],450,340);
+ ctx.fillStyle='#171717';ctx.font='bold 75px Arial';
+ ctx.fillText(data[i][0]+'   '+data[i][0].toLowerCase(),450,500);
+ ctx.font='bold 55px Arial';ctx.fillText(data[i][3],450,610);
  ctx.restore();
 }
-
+function drawColoringPage(){
+ undoStack=[];$('paintResult').textContent='';
+ drawObject(paintIndex);
+}
 function setPaintLetter(i){
  paintIndex=(i+26)%26;
  $('paintSelect').value=paintIndex;
@@ -952,55 +675,31 @@ function setPaintLetter(i){
  $('objectMeaning').textContent=data[paintIndex][4];
  drawColoringPage();
 }
-
-$('paintSelect').innerHTML=data.map((d,i)=>
- `<option value="${i}">${d[0]} - ${d[3]}</option>`).join('');
+$('paintSelect').innerHTML=data.map((d,i)=>`<option value="${i}">${d[0]} - ${d[3]}</option>`).join('');
 $('paintSelect').onchange=e=>setPaintLetter(Number(e.target.value));
 $('paintPrevious').onclick=()=>setPaintLetter(paintIndex-1);
 $('paintNext').onclick=()=>setPaintLetter(paintIndex+1);
-
 function saveCanvasState(){
- try{
-  undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));
-  if(undoStack.length>25)undoStack.shift();
- }catch(e){}
+ try{undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));}catch(e){}
 }
-
 function pointerPosition(e){
  const r=canvas.getBoundingClientRect();
- return{
-  x:(e.clientX-r.left)*(canvas.width/r.width),
-  y:(e.clientY-r.top)*(canvas.height/r.height)
- };
+ return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
 }
-
 canvas.addEventListener('pointerdown',e=>{
- e.preventDefault();saveCanvasState();
- drawing=true;canvas.setPointerCapture(e.pointerId);
- if(!firstTouch){
-  firstTouch=true;
-  $('paintResult').textContent='Excellent! Keep coloring! 🌟';
-  speak('Excellent!');
- }
- const p=pointerPosition(e);
- ctx.beginPath();ctx.moveTo(p.x,p.y);
- ctx.lineCap='round';ctx.lineJoin='round';
- ctx.lineWidth=brushSize;ctx.strokeStyle=brushColor;
+ e.preventDefault();saveCanvasState();drawing=true;canvas.setPointerCapture(e.pointerId);
+ const p=pointerPosition(e);ctx.beginPath();ctx.moveTo(p.x,p.y);
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=brushSize;ctx.strokeStyle=brushColor;
  ctx.lineTo(p.x+.1,p.y+.1);ctx.stroke();
+ $('paintResult').textContent='Excellent! Keep coloring! 🌟';
 });
-
 canvas.addEventListener('pointermove',e=>{
- if(!drawing)return;
- e.preventDefault();
- const p=pointerPosition(e);
- ctx.lineTo(p.x,p.y);ctx.stroke();
+ if(!drawing)return;e.preventDefault();
+ const p=pointerPosition(e);ctx.lineTo(p.x,p.y);ctx.stroke();
 });
-
 function stopPainting(){drawing=false;ctx.closePath();}
 canvas.addEventListener('pointerup',stopPainting);
 canvas.addEventListener('pointercancel',stopPainting);
-canvas.addEventListener('lostpointercapture',stopPainting);
-
 document.querySelectorAll('.color').forEach(btn=>{
  btn.onclick=()=>{
   brushColor=btn.dataset.color;brushSize=22;
@@ -1008,296 +707,169 @@ document.querySelectorAll('.color').forEach(btn=>{
   btn.classList.add('selected');
  };
 });
-
-$('eraser').onclick=()=>{
- brushColor='#ffffff';brushSize=38;
- document.querySelectorAll('.color').forEach(x=>x.classList.remove('selected'));
-};
-$('undo').onclick=()=>{
- if(undoStack.length)ctx.putImageData(undoStack.pop(),0,0);
-};
+$('eraser').onclick=()=>{brushColor='#fff';brushSize=40;};
+$('undo').onclick=()=>{if(undoStack.length)ctx.putImageData(undoStack.pop(),0,0);};
 $('clearPaint').onclick=drawColoringPage;
 $('paintLetterName').onclick=()=>speakName(paintIndex);
 $('paintLetterSound').onclick=()=>speakPhonics(paintIndex);
 $('paintTruePhonics').onclick=()=>speakTruePhonics(paintIndex);
 $('paintObjectSound').onclick=()=>speakWord(paintIndex);
-
 $('finishPaint').onclick=()=>{
- const word=data[paintIndex][3];
- $('paintResult').textContent='Excellent! You colored the '+word+'! 🌟';
- speak('Excellent! You colored the '+word+'!');
+ $('paintResult').textContent='Excellent! You colored the '+data[paintIndex][3]+'! 🌟';
+ speak('Excellent! You colored the '+data[paintIndex][3]+'!');
 };
 
 /* البيانو */
 function pianoPlayNote(frequency,duration=.7){
  try{
-  if(!pianoAudioContext){
-   pianoAudioContext=new (window.AudioContext||window.webkitAudioContext)();
-  }
+  if(!pianoAudioContext)pianoAudioContext=new (window.AudioContext||window.webkitAudioContext)();
   if(pianoAudioContext.state==='suspended')pianoAudioContext.resume();
   const now=pianoAudioContext.currentTime;
   const oscillator=pianoAudioContext.createOscillator();
   const gain=pianoAudioContext.createGain();
-  oscillator.type='triangle';
-  oscillator.frequency.setValueAtTime(frequency,now);
+  oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,now);
   gain.gain.setValueAtTime(.0001,now);
   gain.gain.exponentialRampToValueAtTime(.18,now+.025);
   gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
   oscillator.connect(gain);gain.connect(pianoAudioContext.destination);
   oscillator.start(now);oscillator.stop(now+duration+.02);
- }catch(error){console.log('Audio error:',error);}
+ }catch(error){}
 }
-
 const pianoData=[
-{name:"A",note:261.63},{name:"Bee",note:293.66},
-{name:"See",note:329.63},{name:"Dee",note:349.23},
-{name:"E",note:392},{name:"Ef",note:440},
-{name:"Gee",note:493.88},{name:"Aitch",note:523.25},
-{name:"Eye",note:587.33},{name:"Jay",note:659.25},
-{name:"Kay",note:698.46},{name:"El",note:783.99},
-{name:"Em",note:880},{name:"En",note:987.77},
-{name:"Oh",note:1046.5},{name:"Pee",note:1174.66},
-{name:"Cue",note:1318.51},{name:"Ar",note:1396.91},
-{name:"Ess",note:1567.98},{name:"Tee",note:1760},
-{name:"You",note:1960},{name:"Vee",note:2093},
-{name:"Double U",note:2349},{name:"Ex",note:2637},
-{name:"Why",note:2793},{name:"Zee",note:3136}
+261.63,293.66,329.63,349.23,392,440,493.88,523.25,
+587.33,659.25,698.46,783.99,880,987.77,1046.5,1174.66,
+1318.51,1396.91,1567.98,1760,1960,2093,2349,2637,2793,3136
 ];
-
 function renderPianoLetter(){
  const d=data[pianoCurrent];
  $('pianoBigLetter').textContent=d[0]+' '+d[0].toLowerCase();
- $('pianoEmoji').textContent=d[5];
- $('pianoWord').textContent=d[3];
+ $('pianoEmoji').textContent=d[5];$('pianoWord').textContent=d[3];
  $('pianoMeaning').textContent=d[4];
- $('pianoPrev').disabled=pianoCurrent===0;
- $('pianoNext').disabled=pianoCurrent===25;
- document.querySelectorAll('.piano-letter-key').forEach((key,i)=>{
-  key.classList.toggle('active',i===pianoCurrent);
- });
+ $('pianoPrev').disabled=pianoCurrent===0;$('pianoNext').disabled=pianoCurrent===25;
+ document.querySelectorAll('.piano-letter-key').forEach((key,i)=>key.classList.toggle('active',i===pianoCurrent));
 }
-
 function choosePianoLetter(i,playSound=true){
- pianoCurrent=Math.max(0,Math.min(25,i));
- renderPianoLetter();
- if(playSound)pianoPlayNote(pianoData[pianoCurrent].note);
+ pianoCurrent=Math.max(0,Math.min(25,i));renderPianoLetter();
+ if(playSound)pianoPlayNote(pianoData[pianoCurrent]);
  $('pianoMessage').textContent='الحرف '+data[pianoCurrent][0]+' جاهز للتعلم 🎵';
 }
-
 function pianoSpeak(text){
- pianoPlayNote(pianoData[pianoCurrent].note);
- setTimeout(()=>speak(text),180);
+ pianoPlayNote(pianoData[pianoCurrent]);setTimeout(()=>speak(text),180);
 }
-
 $('pianoPlayName').onclick=()=>pianoSpeak(data[pianoCurrent][0]);
 $('pianoPlaySound').onclick=()=>pianoSpeak(data[pianoCurrent][3]);
-$('pianoTruePhonics').onclick=()=>{
- pianoPlayNote(pianoData[pianoCurrent].note);
- setTimeout(()=>speakTruePhonics(pianoCurrent),180);
-};
+$('pianoTruePhonics').onclick=()=>{pianoPlayNote(pianoData[pianoCurrent]);setTimeout(()=>speakTruePhonics(pianoCurrent),180);};
 $('pianoPlayExample').onclick=()=>pianoSpeak(data[pianoCurrent][3]);
-
 $('pianoPrev').onclick=()=>choosePianoLetter(pianoCurrent-1);
 $('pianoNext').onclick=()=>choosePianoLetter(pianoCurrent+1);
-
 data.forEach((d,i)=>{
- const key=document.createElement('button');
- key.className='piano-letter-key';
+ const key=document.createElement('button');key.className='piano-letter-key';
  key.innerHTML=`<strong>${d[0]}</strong><span>${d[3]}</span>`;
- key.onclick=()=>{
-  choosePianoLetter(i);
-  speakName(i);
- };
+ key.onclick=()=>{choosePianoLetter(i);speakName(i);};
  $('pianoLetters').appendChild(key);
 });
-
-const musicNotes=[
- ['C',261.63],['D',293.66],['E',329.63],
- ['F',349.23],['G',392],['A',440],
- ['B',493.88],['C',523.25],['D',587.33],
- ['E',659.25],['F',698.46],['G',783.99],
- ['A',880]
-];
-
+const musicNotes=[['C',261.63],['D',293.66],['E',329.63],['F',349.23],['G',392],['A',440],['B',493.88],['C',523.25],['D',587.33],['E',659.25],['F',698.46],['G',783.99],['A',880]];
 musicNotes.forEach(([name,frequency])=>{
- const key=document.createElement('button');
- key.className='music-key';key.textContent=name;
- key.onclick=()=>{
-  pianoPlayNote(frequency);
-  key.classList.add('active');
-  setTimeout(()=>key.classList.remove('active'),220);
- };
+ const key=document.createElement('button');key.className='music-key';key.textContent=name;
+ key.onclick=()=>pianoPlayNote(frequency);
  $('pianoKeys').appendChild(key);
 });
 
-/* تحدّي فاطمة */
-
+/* لعبة تحدي فاطمة */
 const challengeData={
  A:[
-  ['Apple','تفاحة','🍎'],
-  ['Ant','نملة','🐜'],
-  ['Alligator','تمساح','🐊'],
-  ['Axe','فأس','🪓'],
-  ['Animal','فيل','🐘'],
-  ['Arm','ذراع','💪'],
-  ['Arrow','سهم','🏹'],
-  ['Airplane','طائرة','✈️'],
-  ['Ambulance','سيارة إسعاف','🚑'],
-  ['Avocado','أفوكادو','🥑']
+  ['Apple','تفاحة','🍎'],['Ant','نملة','🐜'],
+  ['Alligator','تمساح','🐊'],['Axe','فأس','🪓'],
+  ['Animal','فيل','🐘'],['Arm','ذراع','💪'],
+  ['Arrow','سهم','🏹'],['Airplane','طائرة','✈️'],
+  ['Ambulance','سيارة إسعاف','🚑'],['Avocado','أفوكادو','🥑']
  ],
  B:[
-  ['Ball','كرة','⚽'],
-  ['Banana','موزة','🍌'],
-  ['Balloon','بالون','🎈'],
-  ['Bear','دب','🐻'],
-  ['Bee','نحلة','🐝'],
-  ['Bird','طائر','🐦'],
-  ['Book','كتاب','📚'],
-  ['Bus','حافلة','🚌'],
-  ['Baby','طفل','👶'],
-  ['Butterfly','فراشة','🦋']
+  ['Ball','كرة','⚽'],['Banana','موزة','🍌'],
+  ['Balloon','بالون','🎈'],['Bear','دب','🐻'],
+  ['Bee','نحلة','🐝'],['Bird','طائر','🐦'],
+  ['Book','كتاب','📚'],['Bus','حافلة','🚌'],
+  ['Baby','طفل','👶'],['Butterfly','فراشة','🦋']
  ]
 };
-
-let challengeLetter='A';
-let challengeIndex=0;
+let challengeLetter='A',challengeIndex=0,challengeTimer=null;
 
 function challengeCurrent(){
  return challengeData[challengeLetter][challengeIndex];
 }
-
+function challengeStopTalking(){
+ clearTimeout(challengeTimer);
+ $('challengeCharacter').classList.remove('talking');
+}
 function challengeRender(){
  const item=challengeCurrent();
-
  $('challengeObject').textContent=item[2];
  $('challengeWord').textContent='؟';
  $('challengeMeaning').textContent='هل تعرفين اسمي؟';
-
- $('challengeMessage').textContent=
-  'أنا شخصية مرحة! هل تعرفين ما اسمي؟ وبأي حرف أبدأ؟';
-
+ $('challengeMessage').textContent='أنا شخصية مرحة! هل تعرفين ما اسمي؟ وبأي حرف أبدأ؟';
  $('challengeResult').textContent='';
-
  $('challengeA').classList.toggle('selected',challengeLetter==='A');
  $('challengeB').classList.toggle('selected',challengeLetter==='B');
-
- $('challengeCharacter').classList.remove('talking');
+ challengeStopTalking();
 }
-
 function challengeAnimate(){
- const character=$('challengeCharacter');
- character.classList.remove('talking');
- void character.offsetWidth;
- character.classList.add('talking');
-
- setTimeout(()=>{
-  character.classList.remove('talking');
- },3500);
+ challengeStopTalking();
+ $('challengeCharacter').classList.add('talking');
 }
-
 function challengeSpeakEnglish(){
  const item=challengeCurrent();
- stopAllAudio();
- challengeAnimate();
-
+ stopAllAudio();challengeAnimate();
  if(!('speechSynthesis' in window))return;
-
  const utterance=new SpeechSynthesisUtterance(item[0]);
- utterance.lang='en-US';
- utterance.rate=.8;
- utterance.pitch=1.15;
-
- utterance.onend=()=>{
-  $('challengeCharacter').classList.remove('talking');
- };
- utterance.onerror=()=>{
-  $('challengeCharacter').classList.remove('talking');
- };
-
+ utterance.lang='en-US';utterance.rate=.8;utterance.pitch=1.15;
+ utterance.onend=challengeStopTalking;
+ utterance.onerror=challengeStopTalking;
+ challengeTimer=setTimeout(challengeStopTalking,5000);
  speechSynthesis.speak(utterance);
 }
-
 function challengeTalkToFatima(){
- stopAllAudio();
- challengeAnimate();
-
- const message=
- 'يا فاطمة! أتحداكِ! هل تعرفين ما اسمي؟ '+
- 'وبأي حرف أبدأ؟ هيا فكري جيدًا!';
-
- $('challengeMessage').textContent=
- 'يا فاطمة! أتحدّاكِ! هل تعرفين ما اسمي؟ وبأي حرف أبدأ؟';
-
+ stopAllAudio();challengeAnimate();
+ const message='يا فاطمة! أتحداكِ! هل تعرفين ما اسمي؟ وبأي حرف أبدأ؟ هيا فكري جيدًا!';
+ $('challengeMessage').textContent=message;
  if(!('speechSynthesis' in window))return;
-
  const utterance=new SpeechSynthesisUtterance(message);
- utterance.lang='ar-SA';
- utterance.rate=.85;
- utterance.pitch=1.2;
-
- utterance.onend=()=>{
-  $('challengeCharacter').classList.remove('talking');
- };
-
+ utterance.lang='ar-SA';utterance.rate=.85;utterance.pitch=1.2;
+ utterance.onend=challengeStopTalking;
+ utterance.onerror=challengeStopTalking;
+ challengeTimer=setTimeout(challengeStopTalking,7000);
  speechSynthesis.speak(utterance);
 }
-
 function challengeShowAnswer(){
  const item=challengeCurrent();
-
  $('challengeWord').textContent=item[0];
  $('challengeMeaning').textContent=item[1];
-
- $('challengeMessage').textContent=
-  'إجابتي هي '+item[0]+'! أبدأ بحرف '+challengeLetter+'.';
-
- $('challengeResult').textContent=
-  '⭐ '+item[0]+' — '+challengeLetter;
-
+ $('challengeMessage').textContent='إجابتي هي '+item[0]+'! أبدأ بحرف '+challengeLetter+'.';
+ $('challengeResult').textContent='⭐ '+item[0]+' — '+challengeLetter;
  challengeSpeakEnglish();
 }
-
 function challengeNext(){
- challengeIndex++;
-
- if(challengeIndex>=challengeData[challengeLetter].length){
-  challengeIndex=0;
- }
-
+ challengeIndex=(challengeIndex+1)%challengeData[challengeLetter].length;
  challengeRender();
 }
-
 function challengeChooseLetter(letter){
- stopAllAudio();
- challengeLetter=letter;
- challengeIndex=0;
- challengeRender();
+ stopAllAudio();challengeLetter=letter;challengeIndex=0;challengeRender();
 }
-
 $('challengeA').onclick=()=>challengeChooseLetter('A');
 $('challengeB').onclick=()=>challengeChooseLetter('B');
-
 $('challengeSpeak').onclick=challengeSpeakEnglish;
 $('challengeTalk').onclick=challengeTalkToFatima;
 $('challengeAnswer').onclick=challengeShowAnswer;
 $('challengeNext').onclick=challengeNext;
-
 $('challengeWin').onclick=()=>{
- stopAllAudio();
- challengeAnimate();
-
- const message=
- 'أحسنتِ يا فاطمة! أنتِ بطلة رائعة! لقد فزتِ في التحدي!';
-
+ stopAllAudio();challengeAnimate();
+ const message='أحسنتِ يا فاطمة! أنتِ بطلة رائعة! لقد فزتِ في التحدي!';
  $('challengeMessage').textContent=message;
  $('challengeResult').textContent='🏆 أحسنتِ يا بطلة!';
-
- if('speechSynthesis' in window){
-  const utterance=new SpeechSynthesisUtterance(message);
-  utterance.lang='ar-SA';
-  utterance.rate=.85;
-  speechSynthesis.speak(utterance);
- }
+ const u=new SpeechSynthesisUtterance(message);
+ u.lang='ar-SA';u.rate=.85;
+ u.onend=challengeStopTalking;u.onerror=challengeStopTalking;
+ challengeTimer=setTimeout(challengeStopTalking,7000);
+ speechSynthesis.speak(u);
 };
 
 /* تشغيل التطبيق */
@@ -1307,7 +879,6 @@ newGameQuestion();
 setPaintLetter(0);
 choosePianoLetter(0,false);
 challengeRender();
-
 </script>
 </body>
 </html>
