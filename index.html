@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Toto English Adventure</title>
+
 <style>
 :root{
  --ink:#202c50;--muted:#75809c;--blue:#5275ed;
@@ -255,6 +257,74 @@ header p{margin:0;font-size:14px}
 .piano-note-label{text-align:center;color:#cfd4ec;font-size:12px;margin-top:12px}
 .piano-message{text-align:center;min-height:28px;color:#15966f;font-weight:bold;margin-top:12px}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+
+/* صفحة تحدّي فاطمة الجديدة */
+.challenge-intro{
+ background:linear-gradient(120deg,#fff0f6,#f0edff);
+ border-radius:22px;padding:20px;text-align:center;margin-bottom:18px;
+}
+.challenge-intro h2{margin-top:0;color:#7658d5}
+.challenge-letters{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0;
+}
+.challenge-letters button{
+ min-width:90px;font-size:30px;background:white;
+ border:2px solid #e4ddff;
+}
+.challenge-letters button.selected{
+ background:#745bd5;color:white;
+}
+.challenge-stage{
+ background:white;border-radius:24px;padding:20px;
+ text-align:center;box-shadow:0 5px 18px #29385b0c;
+}
+.challenge-character{
+ width:190px;height:190px;border-radius:50%;
+ margin:12px auto 18px;
+ background:linear-gradient(135deg,#fff0c9,#f4eaff);
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;position:relative;
+ border:5px solid #e9dcff;
+}
+.challenge-eyes{display:flex;gap:35px;margin-bottom:12px}
+.challenge-eye{
+ width:20px;height:25px;background:#26324e;
+ border-radius:50%;position:relative;
+}
+.challenge-eye:after{
+ content:"";position:absolute;top:4px;right:4px;
+ width:6px;height:6px;background:white;border-radius:50%;
+}
+.challenge-mouth{
+ width:35px;height:12px;background:#d95d85;
+ border-radius:5px 5px 18px 18px;
+ transition:.15s;
+}
+.challenge-character.talking .challenge-mouth{
+ height:30px;width:29px;border-radius:50%;
+ animation:challengeTalk .2s infinite alternate;
+}
+@keyframes challengeTalk{
+ from{transform:scaleY(.5)}
+ to{transform:scaleY(1.2)}
+}
+.challenge-object{font-size:78px;line-height:1.2}
+.challenge-word{font-size:25px;font-weight:bold;color:#6558d5}
+.challenge-meaning{color:var(--muted);margin-top:5px}
+.challenge-message{
+ background:#f5f2ff;border-radius:18px;padding:17px;
+ font-size:18px;line-height:1.9;margin:18px 0;
+ min-height:75px;
+}
+.challenge-buttons{
+ display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
+}
+.challenge-buttons button{padding:13px 16px}
+.challenge-result{
+ min-height:35px;margin-top:15px;
+ color:#15966f;font-weight:bold;font-size:18px;
+}
+
 @media(max-width:650px){
  .lesson{grid-template-columns:1fr}
  .alphabet{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -268,9 +338,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
  .piano-actions{grid-template-columns:repeat(2,1fr);gap:6px}
  .piano-action{font-size:12px}
  .music-key{height:85px;font-size:11px}
+ .challenge-character{width:165px;height:165px}
+ .challenge-object{font-size:65px}
+ .challenge-buttons button{width:100%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -279,10 +353,12 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 </header>
 
 <main class="container">
+
 <nav class="nav">
  <button id="navLetters" class="active">📚 عالم الحروف</button>
  <button id="navPaint">🎨 عالم التلوين</button>
  <button id="navPiano">🎹 عالم البيانو والفونكس</button>
+ <button id="navChallenge">🎭 تحدّي فاطمة</button>
 </nav>
 
 <section id="lettersPage" class="page active">
@@ -293,8 +369,10 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="stopVoice">⏹ إيقاف</button>
   </div>
  </div>
+
  <h2 class="section-title">🌟 اختاري حرفًا من الحروف</h2>
  <div class="alphabet" id="alphabet"></div>
+
  <section class="lesson">
   <div class="panel">
    <div class="big-letter" id="bigLetter">A a</div>
@@ -311,12 +389,14 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
     <button id="lessonWordSound">🗣️ اسم الكلمة</button>
    </div>
   </div>
+
   <div class="panel">
    <div class="hero-picture" id="heroPicture">🍎</div>
    <div class="hint">اضغطي على الصورة لتتحرك وتسمعي اسمها!</div>
    <div class="progress-line"><span id="runBar"></span></div>
   </div>
  </section>
+
  <section class="game">
   <h2>🎮 لعبة صائدة الحروف</h2>
   <p class="hint">استمعي إلى الكلمة واختاري الحرف الصحيح.</p>
@@ -338,6 +418,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
   <p>عندما تبدئين التلوين ستسمعين: <b>Excellent!</b> 🌟</p>
   <p>وعندما تنتهين سيُنطق اسم الشيء الذي لوّنتِه.</p>
  </div>
+
  <div class="paint-panel">
   <div class="paint-toolbar">
    <b>اختاري الحرف:</b>
@@ -345,11 +426,14 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="paintPrevious">⬅ السابق</button>
    <button id="paintNext">التالي ➡</button>
   </div>
+
   <div class="object-name" id="objectName">Apple</div>
   <div class="object-meaning" id="objectMeaning">تفاحة</div>
+
   <div class="canvas-frame">
    <canvas id="paintCanvas" width="900" height="680"></canvas>
   </div>
+
   <div class="palette" id="palette">
    <button class="color selected" style="background:#e53935" data-color="#e53935"></button>
    <button class="color" style="background:#ff9800" data-color="#ff9800"></button>
@@ -361,18 +445,21 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button class="color" style="background:#795548" data-color="#795548"></button>
    <button class="color" style="background:#222" data-color="#222"></button>
   </div>
+
   <div class="paint-tools">
    <button id="eraser">🧽 الممحاة</button>
    <button id="undo">↩ تراجع</button>
    <button id="clearPaint">🗑 مسح الألوان</button>
    <button class="primary" id="finishPaint">🌟 انتهيت من التلوين</button>
   </div>
+
   <div class="paint-sounds">
    <button id="paintLetterName">🔊 اسم الحرف</button>
    <button id="paintLetterSound">🎵 صوت الحرف</button>
    <button id="paintTruePhonics">🎧 الصوت الأمريكي</button>
    <button id="paintObjectSound">🗣️ اسم الصورة</button>
   </div>
+
   <div class="paint-result" id="paintResult"></div>
  </div>
 </section>
@@ -383,6 +470,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
   <p>Let's learn English with music!</p>
   <p>هيا نتعلم الحروف وأصواتها بالموسيقى</p>
  </div>
+
  <div class="panel">
   <div class="piano-current">
    <div>الحرف الحالي</div>
@@ -391,15 +479,18 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <div class="piano-example" id="pianoWord">Apple</div>
    <div class="piano-meaning" id="pianoMeaning">تفاحة</div>
   </div>
+
   <div class="piano-actions">
    <button class="piano-action piano-name" id="pianoPlayName">🔊 Letter Name<small>اسم الحرف</small></button>
    <button class="piano-action piano-sound" id="pianoPlaySound">🎵 Letter Sound<small>صوت الحرف</small></button>
    <button class="piano-action piano-true" id="pianoTruePhonics">🎧 True Phonics<small>الصوت الأمريكي</small></button>
    <button class="piano-action piano-example-button" id="pianoPlayExample">🗣️ Example<small>نطق المثال</small></button>
   </div>
+
   <p class="hint">اضغطي على أي زر لسماع النطق مع نغمة البيانو 🎹</p>
   <div class="piano-message" id="pianoMessage"></div>
  </div>
+
  <div class="panel" style="margin-top:16px">
   <h2 class="section-title" style="text-align:center">🔤 اختاري حرفك</h2>
   <div class="piano-alphabet" id="pianoLetters"></div>
@@ -408,6 +499,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <button id="pianoNext">الحرف التالي ➡</button>
   </div>
  </div>
+
  <div class="panel" style="margin-top:16px">
   <h2 class="section-title" style="text-align:center">🎹 Piano Keyboard</h2>
   <p class="hint">اضغطي على مفاتيح البيانو لسماع النغمات الموسيقية.</p>
@@ -417,8 +509,51 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
    <div class="piano-note-label">C – D – E – F – G – A – B</div>
   </div>
  </div>
+
  <div class="piano-message">⭐ Excellent! You are a phonics superstar! ⭐</div>
 </section>
+
+<!-- الصفحة الرابعة: تحدّي فاطمة -->
+<section id="challengePage" class="page">
+ <div class="challenge-intro">
+  <h2>🎭 تحدّي فاطمة الذكي</h2>
+  <p>الشخصيات ستتحدث إليكِ وتتحداكِ! هل تستطيعين معرفة أسمائها وحروفها؟</p>
+ </div>
+
+ <div class="challenge-letters">
+  <button id="challengeA" class="selected">حرف A</button>
+  <button id="challengeB">حرف B</button>
+ </div>
+
+ <div class="challenge-stage">
+  <div class="challenge-character" id="challengeCharacter">
+   <div class="challenge-eyes">
+    <span class="challenge-eye"></span>
+    <span class="challenge-eye"></span>
+   </div>
+   <div class="challenge-mouth" id="challengeMouth"></div>
+  </div>
+
+  <div class="challenge-object" id="challengeObject">🍎</div>
+  <div class="challenge-word" id="challengeWord">؟</div>
+  <div class="challenge-meaning" id="challengeMeaning">هل تعرفين اسمي؟</div>
+
+  <div class="challenge-message" id="challengeMessage">
+   مرحبًا يا فاطمة! اختاري حرفًا وابدئي التحدّي.
+  </div>
+
+  <div class="challenge-buttons">
+   <button class="primary" id="challengeSpeak">🔊 اسمعي اسمي</button>
+   <button id="challengeTalk">🎤 أتحدّاكِ يا فاطمة!</button>
+   <button id="challengeAnswer">💡 أظهري الإجابة</button>
+   <button id="challengeNext">➡️ الشخصية التالية</button>
+   <button id="challengeWin">🏆 فاطمة فازت!</button>
+  </div>
+
+  <div class="challenge-result" id="challengeResult"></div>
+ </div>
+</section>
+
 </main>
 
 <footer>💜 تعلّم، استمع، العب، ولوّن واعزف مع Toto English Adventure</footer>
@@ -461,15 +596,12 @@ let pianoCurrent=0,pianoAudioContext=null;
 let lessonSequence=0;
 
 /*
-  ملفات الصوت الأمريكية:
-  ضعي ملفات mp3 داخل:
-  audio/phonics/A.mp3
-  audio/phonics/B.mp3
-  ...
-  audio/phonics/Z.mp3
-
-  كل ملف يحتوي على صوت الفونيم فقط، وليس اسم الحرف
-  وليس كلمة المثال.
+ ملفات الصوت الأمريكية:
+ ضعي ملفات mp3 داخل:
+ audio/phonics/A.mp3
+ audio/phonics/B.mp3
+ ...
+ audio/phonics/Z.mp3
 */
 
 const phonicsAudio={};
@@ -500,7 +632,6 @@ function speakName(i){speak(data[i][0]);}
 function speakWord(i){speak(data[i][3]);}
 
 /* النطق الأساسي: تشغيل التسجيل الصوتي المستقل */
-
 function speakTruePhonics(i){
  stopAllAudio();
 
@@ -522,7 +653,6 @@ function speakPhonics(i){
 }
 
 /* بناء بطاقات الحروف */
-
 function buildAlphabet(){
  $('alphabet').innerHTML=data.map((d,i)=>`
  <article class="card" data-index="${i}">
@@ -592,7 +722,6 @@ $('lessonWordSound').onclick=()=>speakWord(current);
 $('heroPicture').onclick=animateHero;
 
 /* لعبة صائدة الحروف */
-
 function newGameQuestion(){
  gameIndex=Math.floor(Math.random()*26);
  const d=data[gameIndex];
@@ -625,7 +754,6 @@ $('newQuestion').onclick=newGameQuestion;
 $('hearQuestion').onclick=()=>speakWord(gameIndex);
 
 /* الدرس الكامل */
-
 $('listenLesson').onclick=async()=>{
  lessonSequence++;
  const sequence=lessonSequence;
@@ -653,24 +781,29 @@ $('stopVoice').onclick=()=>{
 };
 
 /* التنقل بين العوالم */
-
 function showPage(page){
  lessonSequence++;
  stopAllAudio();
+
  $('lettersPage').classList.toggle('active',page==='letters');
  $('paintPage').classList.toggle('active',page==='paint');
  $('pianoPage').classList.toggle('active',page==='piano');
+ $('challengePage').classList.toggle('active',page==='challenge');
+
  $('navLetters').classList.toggle('active',page==='letters');
  $('navPaint').classList.toggle('active',page==='paint');
  $('navPiano').classList.toggle('active',page==='piano');
+ $('navChallenge').classList.toggle('active',page==='challenge');
+
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 $('navLetters').onclick=()=>showPage('letters');
 $('navPaint').onclick=()=>showPage('paint');
 $('navPiano').onclick=()=>showPage('piano');
+$('navChallenge').onclick=()=>showPage('challenge');
 
 /* عالم التلوين */
-
 const canvas=$('paintCanvas');
 const ctx=canvas.getContext('2d');
 
@@ -896,7 +1029,6 @@ $('finishPaint').onclick=()=>{
 };
 
 /* البيانو */
-
 function pianoPlayNote(frequency,duration=.7){
  try{
   if(!pianoAudioContext){
@@ -998,13 +1130,183 @@ musicNotes.forEach(([name,frequency])=>{
  $('pianoKeys').appendChild(key);
 });
 
-/* تشغيل التطبيق */
+/* تحدّي فاطمة */
 
+const challengeData={
+ A:[
+  ['Apple','تفاحة','🍎'],
+  ['Ant','نملة','🐜'],
+  ['Alligator','تمساح','🐊'],
+  ['Axe','فأس','🪓'],
+  ['Animal','فيل','🐘'],
+  ['Arm','ذراع','💪'],
+  ['Arrow','سهم','🏹'],
+  ['Airplane','طائرة','✈️'],
+  ['Ambulance','سيارة إسعاف','🚑'],
+  ['Avocado','أفوكادو','🥑']
+ ],
+ B:[
+  ['Ball','كرة','⚽'],
+  ['Banana','موزة','🍌'],
+  ['Balloon','بالون','🎈'],
+  ['Bear','دب','🐻'],
+  ['Bee','نحلة','🐝'],
+  ['Bird','طائر','🐦'],
+  ['Book','كتاب','📚'],
+  ['Bus','حافلة','🚌'],
+  ['Baby','طفل','👶'],
+  ['Butterfly','فراشة','🦋']
+ ]
+};
+
+let challengeLetter='A';
+let challengeIndex=0;
+
+function challengeCurrent(){
+ return challengeData[challengeLetter][challengeIndex];
+}
+
+function challengeRender(){
+ const item=challengeCurrent();
+
+ $('challengeObject').textContent=item[2];
+ $('challengeWord').textContent='؟';
+ $('challengeMeaning').textContent='هل تعرفين اسمي؟';
+
+ $('challengeMessage').textContent=
+  'أنا شخصية مرحة! هل تعرفين ما اسمي؟ وبأي حرف أبدأ؟';
+
+ $('challengeResult').textContent='';
+
+ $('challengeA').classList.toggle('selected',challengeLetter==='A');
+ $('challengeB').classList.toggle('selected',challengeLetter==='B');
+
+ $('challengeCharacter').classList.remove('talking');
+}
+
+function challengeAnimate(){
+ const character=$('challengeCharacter');
+ character.classList.remove('talking');
+ void character.offsetWidth;
+ character.classList.add('talking');
+
+ setTimeout(()=>{
+  character.classList.remove('talking');
+ },3500);
+}
+
+function challengeSpeakEnglish(){
+ const item=challengeCurrent();
+ stopAllAudio();
+ challengeAnimate();
+
+ if(!('speechSynthesis' in window))return;
+
+ const utterance=new SpeechSynthesisUtterance(item[0]);
+ utterance.lang='en-US';
+ utterance.rate=.8;
+ utterance.pitch=1.15;
+
+ utterance.onend=()=>{
+  $('challengeCharacter').classList.remove('talking');
+ };
+ utterance.onerror=()=>{
+  $('challengeCharacter').classList.remove('talking');
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+function challengeTalkToFatima(){
+ stopAllAudio();
+ challengeAnimate();
+
+ const message=
+ 'يا فاطمة! أتحداكِ! هل تعرفين ما اسمي؟ '+
+ 'وبأي حرف أبدأ؟ هيا فكري جيدًا!';
+
+ $('challengeMessage').textContent=
+ 'يا فاطمة! أتحدّاكِ! هل تعرفين ما اسمي؟ وبأي حرف أبدأ؟';
+
+ if(!('speechSynthesis' in window))return;
+
+ const utterance=new SpeechSynthesisUtterance(message);
+ utterance.lang='ar-SA';
+ utterance.rate=.85;
+ utterance.pitch=1.2;
+
+ utterance.onend=()=>{
+  $('challengeCharacter').classList.remove('talking');
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+function challengeShowAnswer(){
+ const item=challengeCurrent();
+
+ $('challengeWord').textContent=item[0];
+ $('challengeMeaning').textContent=item[1];
+
+ $('challengeMessage').textContent=
+  'إجابتي هي '+item[0]+'! أبدأ بحرف '+challengeLetter+'.';
+
+ $('challengeResult').textContent=
+  '⭐ '+item[0]+' — '+challengeLetter;
+
+ challengeSpeakEnglish();
+}
+
+function challengeNext(){
+ challengeIndex++;
+
+ if(challengeIndex>=challengeData[challengeLetter].length){
+  challengeIndex=0;
+ }
+
+ challengeRender();
+}
+
+function challengeChooseLetter(letter){
+ stopAllAudio();
+ challengeLetter=letter;
+ challengeIndex=0;
+ challengeRender();
+}
+
+$('challengeA').onclick=()=>challengeChooseLetter('A');
+$('challengeB').onclick=()=>challengeChooseLetter('B');
+
+$('challengeSpeak').onclick=challengeSpeakEnglish;
+$('challengeTalk').onclick=challengeTalkToFatima;
+$('challengeAnswer').onclick=challengeShowAnswer;
+$('challengeNext').onclick=challengeNext;
+
+$('challengeWin').onclick=()=>{
+ stopAllAudio();
+ challengeAnimate();
+
+ const message=
+ 'أحسنتِ يا فاطمة! أنتِ بطلة رائعة! لقد فزتِ في التحدي!';
+
+ $('challengeMessage').textContent=message;
+ $('challengeResult').textContent='🏆 أحسنتِ يا بطلة!';
+
+ if('speechSynthesis' in window){
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.lang='ar-SA';
+  utterance.rate=.85;
+  speechSynthesis.speak(utterance);
+ }
+};
+
+/* تشغيل التطبيق */
 buildAlphabet();
 selectLetter(0);
 newGameQuestion();
 setPaintLetter(0);
 choosePianoLetter(0,false);
+challengeRender();
 
 </script>
 </body>
