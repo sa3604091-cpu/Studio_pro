@@ -468,6 +468,38 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <footer>💜 تعلّم، استمع، العب، ولوّن واعزف مع Toto English Adventure</footer>
 
 <script>
+
+/* بيانات عالم الحروف فقط */
+const lettersData=[
+['A','إيه','/æ/','Apple','تفاحة','🍎'],
+['B','بي','/b/','Ball','كرة','⚽'],
+['C','سي','/k/','Cat','قطة','🐱'],
+['D','دي','/d/','Dog','كلب','🐶'],
+['E','إي','/ɛ/','Egg','بيضة','🥚'],
+['F','إف','/f/','Fish','سمكة','🐟'],
+['G','جي','/g/','Goat','ماعز','🐐'],
+['H','إيتش','/h/','Hat','قبعة','🎩'],
+['I','آي','/ɪ/','Ink','حبر','🖋️'],
+['J','جاي','/dʒ/','Jam','مربى','🍓'],
+['K','كاي','/k/','Kite','طائرة ورقية','🪁'],
+['L','إل','/l/','Lion','أسد','🦁'],
+['M','إم','/m/','Moon','قمر','🌙'],
+['N','إن','/n/','Nest','عش','🪺'],
+['O','أو','/ɑ/','Orange','برتقالة','🍊'],
+['P','پي','/p/','Pen','قلم','🖊️'],
+['Q','كيو','/kw/','Queen','ملكة','👑'],
+['R','آر','/r/','Rabbit','أرنب','🐰'],
+['S','إس','/s/','Sun','شمس','☀️'],
+['T','تي','/t/','Tiger','نمر','🐯'],
+['U','يو','/ʌ/','Umbrella','مظلة','☂️'],
+['V','ڤي','/v/','Van','سيارة نقل','🚐'],
+['W','دَبِل يو','/w/','Watch','ساعة يد','⌚'],
+['X','إكس','/ks/','X-ray','أشعة','🩻'],
+['Y','واي','/j/','Yellow','أصفر','💛'],
+['Z','زِي','/z/','Zebra','حمار وحشي','🦓']
+];
+
+/* البيانات الأصلية لبقية أقسام التطبيق دون تغيير */
 const data=[
 ['A','إيه','/æ/','Apple','تفاحة','🍎'],
 ['B','بي','/b/','Ball','كرة','⚽'],
@@ -527,8 +559,21 @@ function speakTruePhonics(i){
 }
 function speakPhonics(i){speak(data[i][3],.75);}
 
+/* أصوات خاصة بعالم الحروف */
+function letterSpeakName(i){speak(lettersData[i][0]);}
+function letterSpeakWord(i){speak(lettersData[i][3]);}
+function letterSpeakPhonics(i){speak(lettersData[i][3],.75);}
+function letterSpeakTruePhonics(i){
+ stopAllAudio();
+ const audio=new Audio('audio/phonics/'+lettersData[i][0]+'.mp3');
+ activeAudio=audio;
+ audio.play().catch(()=>{
+  $('pianoMessage').textContent='أضيفي ملف '+lettersData[i][0]+'.mp3 داخل audio/phonics';
+ });
+}
+
 function buildAlphabet(){
- $('alphabet').innerHTML=data.map((d,i)=>`
+ $('alphabet').innerHTML=lettersData.map((d,i)=>`
  <article class="card" data-index="${i}">
   <div class="card-letter">${d[0]} ${d[0].toLowerCase()}</div>
   <div class="card-picture">${d[5]}</div>
@@ -547,16 +592,16 @@ function buildAlphabet(){
   card.addEventListener('click',e=>{
    if(e.target.closest('.card-buttons'))return;
    selectLetter(i);
-   speakName(i);
+   letterSpeakName(i);
   });
   card.querySelectorAll('[data-action]').forEach(btn=>{
    btn.addEventListener('click',e=>{
     e.stopPropagation();
     const a=btn.dataset.action;
-    if(a==='name')speakName(i);
-    if(a==='phonics')speakPhonics(i);
-    if(a==='true')speakTruePhonics(i);
-    if(a==='word')speakWord(i);
+    if(a==='name')letterSpeakName(i);
+    if(a==='phonics')letterSpeakPhonics(i);
+    if(a==='true')letterSpeakTruePhonics(i);
+    if(a==='word')letterSpeakWord(i);
    });
   });
  });
@@ -564,7 +609,7 @@ function buildAlphabet(){
 function selectLetter(i){
  current=i;learned.add(i);
  $('learned').textContent=learned.size;
- const d=data[i];
+ const d=lettersData[i];
  $('bigLetter').textContent=d[0]+' '+d[0].toLowerCase();
  $('letterName').textContent='اسم الحرف: '+d[1];
  $('letterSound').textContent='صوت الحرف: '+d[2];
@@ -574,25 +619,25 @@ function selectLetter(i){
  document.querySelectorAll('.card').forEach((c,n)=>c.classList.toggle('active',n===i));
 }
 function animateHero(){
- $('heroPicture').textContent=data[current][5];
+ $('heroPicture').textContent=lettersData[current][5];
  $('runBar').style.width='100%';
  setTimeout(()=>$('runBar').style.width='0%',1000);
- speakWord(current);
+ letterSpeakWord(current);
 }
-$('lessonNameSound').onclick=()=>speakName(current);
-$('lessonPhonicsSound').onclick=()=>speakPhonics(current);
-$('truePhonicsSound').onclick=()=>speakTruePhonics(current);
-$('lessonWordSound').onclick=()=>speakWord(current);
+$('lessonNameSound').onclick=()=>letterSpeakName(current);
+$('lessonPhonicsSound').onclick=()=>letterSpeakPhonics(current);
+$('truePhonicsSound').onclick=()=>letterSpeakTruePhonics(current);
+$('lessonWordSound').onclick=()=>letterSpeakWord(current);
 $('heroPicture').onclick=animateHero;
 
 function newGameQuestion(){
  gameIndex=Math.floor(Math.random()*26);
- const d=data[gameIndex];
+ const d=lettersData[gameIndex];
  $('gameQuestion').textContent='ما الحرف الأول في كلمة '+d[3]+'؟ '+d[5];
  const choices=new Set([gameIndex]);
  while(choices.size<3)choices.add(Math.floor(Math.random()*26));
  const arr=[...choices].sort(()=>Math.random()-.5);
- $('gameChoices').innerHTML=arr.map(i=>`<button data-answer="${i}">${data[i][0]}</button>`).join('');
+ $('gameChoices').innerHTML=arr.map(i=>`<button data-answer="${i}">${lettersData[i][0]}</button>`).join('');
  $('feedback').textContent='';
  document.querySelectorAll('#gameChoices button').forEach(btn=>{
   btn.onclick=()=>{
@@ -608,14 +653,14 @@ function newGameQuestion(){
  });
 }
 $('newQuestion').onclick=newGameQuestion;
-$('hearQuestion').onclick=()=>speakWord(gameIndex);
+$('hearQuestion').onclick=()=>letterSpeakWord(gameIndex);
 
 $('listenLesson').onclick=async()=>{
  lessonSequence++;const sequence=lessonSequence;stopAllAudio();
  for(let i=0;i<26;i++){
   if(sequence!==lessonSequence)return;
   selectLetter(i);
-  for(const part of [data[i][0],data[i][3]]){
+  for(const part of [lettersData[i][0],lettersData[i][3]]){
    if(sequence!==lessonSequence)return;
    await new Promise(resolve=>{
     const u=new SpeechSynthesisUtterance(part);
@@ -879,6 +924,7 @@ newGameQuestion();
 setPaintLetter(0);
 choosePianoLetter(0,false);
 challengeRender();
+
 </script>
 </body>
 </html>
